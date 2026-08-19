@@ -127,13 +127,13 @@ export function ReceivingForm({ onSubmit, isSubmitting, onCancel }) {
         />
         {selectedPO && (
           <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
-            <div>
+            <div className="min-w-0">
               <p className="text-muted-foreground">{t('receiving.fields.supplier')}</p>
-              <p className="font-medium">{selectedPO.supplier?.name}</p>
+              <p className="font-medium break-words">{selectedPO.supplier?.name}</p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-muted-foreground">{t('receiving.fields.warehouse')}</p>
-              <p className="font-medium">{selectedPO.warehouse?.name}</p>
+              <p className="font-medium break-words">{selectedPO.warehouse?.name}</p>
             </div>
           </div>
         )}
@@ -169,12 +169,12 @@ export function ReceivingForm({ onSubmit, isSubmitting, onCancel }) {
               
               return (
                 <div key={field.id} className="relative flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
-                  <div className="flex justify-between items-start border-b border-border pb-3 mb-1">
-                    <div>
-                      <h4 className="font-semibold">{product?.name || '-'}</h4>
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 border-b border-border pb-3 mb-1">
+                    <div className="min-w-0">
+                      <h4 className="font-semibold break-words">{product?.name || '-'}</h4>
                       <p className="text-xs text-muted-foreground">{t('receiving.fields.unit')}: {unit?.name || '-'}</p>
                     </div>
-                    <div className="flex gap-4 text-xs text-right">
+                    <div className="flex flex-wrap gap-3 sm:gap-4 text-xs text-right">
                       <div>
                         <p className="text-muted-foreground">{t('receiving.fields.orderedQuantity')}</p>
                         <p className="font-medium">{itemContext._orderedQuantity}</p>

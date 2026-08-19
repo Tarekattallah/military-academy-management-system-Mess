@@ -238,7 +238,7 @@ export function PurchaseOrderForm({ defaultValues, onSubmit, isSubmitting, onCan
                   </div>
                 )}
 
-                <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-3 pt-6 sm:pt-0">
+                <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-12 gap-3 pt-6 sm:pt-0">
                   <div className="sm:col-span-3">
                     <SelectField
                       control={control}

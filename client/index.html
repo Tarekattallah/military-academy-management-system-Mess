@@ -18,62 +18,77 @@
           left: 0;
           width: 100vw;
           height: 100vh;
-          background-color: #0a0f0d;
+          background-color: #fcfcfc;
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
+          gap: 1rem;
           z-index: 99999;
           font-family: 'Cairo', sans-serif;
         }
-        .initial-loader img {
-          width: 140px;
-          height: auto;
-          animation: pulse-op 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-          filter: drop-shadow(0 0 25px rgba(197, 160, 89, 0.3));
+
+        @media (prefers-color-scheme: dark) {
+          .initial-loader {
+            background-color: #0a0f0d;
+          }
         }
-        .initial-loader .text {
-          margin-top: 24px;
-          color: #c5a059;
-          font-size: 16px;
-          font-weight: 700;
-          letter-spacing: 4px;
-          animation: pulse-op 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-        .spinner-container {
-          width: 180px;
-          height: 2px;
-          background: rgba(197, 160, 89, 0.15);
-          margin-top: 20px;
-          border-radius: 4px;
-          overflow: hidden;
+
+        .img-container {
           position: relative;
+          width: 96px;
+          height: 96px;
         }
-        .spinner-bar {
-          position: absolute;
-          top: 0;
-          left: 0;
+
+        .initial-loader img {
+          width: 100%;
           height: 100%;
-          width: 30%;
-          background: #c5a059;
-          border-radius: 4px;
-          animation: loadBar 1.5s ease-in-out infinite;
+          object-fit: contain;
+          animation: pulse-img 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+          filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.07)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.06));
         }
-        @keyframes pulse-op {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.7; transform: scale(0.98); }
+
+        .ping-circle {
+          position: absolute;
+          inset: 0;
+          border-radius: 50%;
+          border: 2px solid rgba(197, 160, 89, 0.4);
+          opacity: 0.2;
+          animation: ping-circle 2s cubic-bezier(0, 0, 0.2, 1) infinite;
         }
-        @keyframes loadBar {
-          0% { left: -30%; }
-          100% { left: 100%; }
+
+        .loading-text {
+          font-family: monospace;
+          font-size: 0.875rem;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          color: #737373;
+          animation: pulse-text 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-img {
+          0%, 100% { opacity: 1; }
+          50% { opacity: .5; }
+        }
+
+        @keyframes pulse-text {
+          0%, 100% { opacity: 1; }
+          50% { opacity: .5; }
+        }
+
+        @keyframes ping-circle {
+          75%, 100% {
+            transform: scale(2);
+            opacity: 0;
+          }
         }
       </style>
       <div class="initial-loader">
-        <img src="/logo-shield.png" alt="MessOps Logo" />
-        <div class="text">M E S S O P S</div>
-        <div class="spinner-container">
-          <div class="spinner-bar"></div>
+        <div class="img-container">
+          <img src="/logo-shield.png" alt="Loading..." />
+          <div class="ping-circle"></div>
         </div>
+        <p class="loading-text">جاري التحميل...</p>
       </div>
     </div>
     <div id="google_translate_element" style="display:none;"></div>

@@ -18,6 +18,31 @@ import { ChevronDown, ChevronUp, ChevronsUpDown } from 'lucide-react';
 
 
 
+const getColumnClasses = (column) => {
+  const metaSize = column.columnDef.meta?.responsiveSize;
+  const id = (column.id || '').toLowerCase();
+  
+  if (metaSize === 'compact') return 'whitespace-nowrap min-w-[80px]';
+  if (metaSize === 'medium') return 'min-w-[120px] max-w-[200px] whitespace-normal break-words';
+  if (metaSize === 'wide') return 'min-w-[180px] max-w-[350px] whitespace-normal break-words';
+  
+  const isIdentifier = ['_id', 'id', 'publicid', 'sku', 'code', 'requestnumber', 'ordernumber', 'receivingnumber'].includes(id);
+  
+  if (isIdentifier || id.includes('quantity') || id.includes('price') || id.includes('cost') || id.includes('status') || id.includes('date') || id.includes('action')) {
+    return 'whitespace-nowrap min-w-[80px]';
+  }
+  
+  if (id.includes('warehouse') || id.includes('supplier') || id.includes('category') || id.includes('user') || id.includes('role')) {
+    return 'min-w-[120px] max-w-[200px] whitespace-normal break-words';
+  }
+
+  if (id.includes('product') || id.includes('name') || id.includes('title') || id.includes('note') || id.includes('desc')) {
+    return 'min-w-[180px] max-w-[350px] whitespace-normal break-words';
+  }
+
+  return 'min-w-[120px] max-w-[250px] whitespace-normal break-words';
+};
+
 export function DataTable({
   columns,
   data,
@@ -70,14 +95,14 @@ export function DataTable({
         <div className="rounded-md border border-border">
           <div className="overflow-x-auto -mx-3 sm:mx-0">
             <div className="inline-block min-w-full align-middle">
-              <table className="min-w-full text-sm">
+              <table className="w-full min-w-max text-sm">
                 <thead className="bg-secondary text-muted-foreground">
                   {table.getHeaderGroups().map((headerGroup) =>
                 <tr key={headerGroup.id}>
                       {headerGroup.headers.map((header) =>
                   <th
                     key={header.id}
-                    className="px-2 sm:px-3 py-2 text-right font-medium whitespace-nowrap">
+                    className={`px-2 sm:px-3 py-2 text-right font-medium align-middle ${getColumnClasses(header.column)}`}>
                     
                           {header.isPlaceholder ?
                     null :
@@ -107,7 +132,7 @@ export function DataTable({
                 table.getRowModel().rows.map((row) =>
                 <tr key={row.id} className="hover:bg-secondary/50">
                         {row.getVisibleCells().map((cell) =>
-                  <td key={cell.id} className="px-2 sm:px-3 py-2 whitespace-nowrap">
+                  <td key={cell.id} className={`px-2 sm:px-3 py-2 align-middle ${getColumnClasses(cell.column)}`} title={String(cell.getValue?.() || '')}>
                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
                           </td>
                   )}

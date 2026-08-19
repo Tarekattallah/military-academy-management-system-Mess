@@ -77,14 +77,14 @@ function KpiCard({
     <Card>
       <CardHeader>
         <div className="flex items-center gap-2">
-          <div className={`rounded-md p-2 ${iconBgMap[tone]}`}>
+          <div className={`rounded-md p-2 ${iconBgMap[tone]} shrink-0`}>
             <Icon className="size-4" />
           </div>
           <CardTitle>{label}</CardTitle>
         </div>
       </CardHeader>
       <CardContent>
-        <p className={`text-xl font-semibold tabular-nums ${valueColorMap[tone]}`}>
+        <p className={`text-lg sm:text-xl md:text-2xl font-semibold tabular-nums min-w-0 break-words ${valueColorMap[tone]}`}>
           {typeof value === 'number' ? value.toLocaleString('ar-EG') : value}
         </p>
       </CardContent>
@@ -101,7 +101,7 @@ function SectionCard({
     <Card>
       <CardHeader>
         <div className="flex items-center gap-2">
-          <div className="rounded-md bg-accent p-2 text-accent-foreground">
+          <div className="rounded-md bg-accent p-2 text-accent-foreground shrink-0">
             <Icon className="size-4" />
           </div>
           <CardTitle>{title}</CardTitle>
@@ -215,7 +215,7 @@ function AnalysisSection() {
   const stockHealth = inventory.totalBatchCount > 0 ? ((activeStock / inventory.totalBatchCount) * 100).toFixed(1) : 0;
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <div className="group relative overflow-hidden rounded-xl border bg-card p-6 shadow-sm transition-all hover:shadow-md">
         <div className="absolute -right-4 -top-4 opacity-10 transition-transform group-hover:scale-110">
           <Activity className="size-24 text-indigo-500" />
@@ -301,7 +301,7 @@ function InventorySection() {
   if (error || !data) return <ErrorCard message="فشل تحميل بيانات المخزون" />;
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
       <KpiCard icon={Layers} label="إجمالي الدفعات" value={data.totalBatchCount} />
       <KpiCard icon={AlertTriangle} label="مخزون منخفض" value={data.lowStockCount} tone="warning" />
       <KpiCard icon={Boxes} label="نفد من المخزون" value={data.outOfStockCount} tone="destructive" />
@@ -334,7 +334,7 @@ function TodaySection() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
       <KpiCard icon={PackagePlus} label="استلام" value={data.receivingsToday} tone="success" />
       <KpiCard icon={ArrowDownUp} label="تحويلات" value={data.transfersToday} />
       <KpiCard icon={Undo2} label="مرتجعات" value={data.returnsToday || 0} />
@@ -365,13 +365,13 @@ function MealsOverviewSection() {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <KpiCard icon={BookOpen} label="الوجبات المخططة" value={planned} />
         <KpiCard icon={UtensilsCrossed} label="الوجبات الموزعة فعلياً" value={distributed} tone={executionRate >= 95 ? 'success' : 'warning'} />
         <KpiCard icon={Activity} label="نسبة التنفيذ" value={`${executionRate}%`} tone={executionRate >= 95 ? 'success' : (executionRate < 80 ? 'destructive' : 'warning')} />
       </div>
       
-      <div className="rounded-lg border bg-card p-4 flex items-center justify-between">
+      <div className="rounded-lg border bg-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h4 className="font-semibold text-foreground">تحليل التخطيط مقابل الفعلي (Planned vs Actual)</h4>
           <p className="text-sm text-muted-foreground mt-1">يعكس هذا المؤشر دقة التخطيط بناءً على طلبات الإعاشة مقابل الصرف الفعلي.</p>
@@ -396,7 +396,7 @@ function MovementSummarySection() {
   if (error || !data) return <ErrorCard message="فشل تحميل حركات المخزون" />;
 
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+    <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
       <KpiCard icon={PackagePlus} label="استلام (Receiving)" value={data.receivingsToday} tone="success" />
       <KpiCard icon={UtensilsCrossed} label="صرف (Issue)" value={data.mealDistributionsToday} tone="success" />
       <KpiCard icon={ArrowDownUp} label="تحويل (Transfer)" value={data.transfersToday} />
@@ -531,7 +531,7 @@ function ReservationSection() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
       <KpiCard icon={CalendarCheck} label="مسودة" value={data.draft} />
       <KpiCard icon={CalendarCheck} label="محجوز" value={data.reserved} tone="success" />
       <KpiCard icon={ClipboardCheck} label="مستهلك" value={data.consumed} tone="success" />
