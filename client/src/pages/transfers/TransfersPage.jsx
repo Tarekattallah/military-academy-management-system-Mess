@@ -85,6 +85,7 @@ export function TransfersPage() {
 
   const canCreate = hasPermission('transfers:create');
   const canDelete = hasPermission('transfers:delete');
+  const isSuperAdmin = user?.roles?.some(r => r.key === 'super_admin' || r.name === 'Super Administrator' || r === 'Super Administrator' || r === 'super_admin');
 
   const { data: transfers = [], isLoading, error } = useQuery({
     queryKey: ['transfers'],
@@ -113,22 +114,30 @@ export function TransfersPage() {
       if (!user) throw new Error('User not authenticated');
       return createTransfer(payload);
     },
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['transfers'] });
       setOpen(false);
       reset(emptyForm);
-      toast.success('تم إنشاء التحويل بنجاح');
+      if (res?.isApprovalRequest) {
+        toast.success('تم إرسال طلب التحويل للموافقة بنجاح');
+      } else {
+        toast.success('تم إنشاء التحويل بنجاح');
+      }
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء التحويل')
   });
 
   const cancelMutation = useMutation({
     mutationFn: ({ id, reason }) => cancelTransfer(id, reason),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['transfers'] });
       setCancelTarget(null);
       setCancelReason('');
-      toast.success('تم إلغاء التحويل بنجاح');
+      if (res?.isApprovalRequest) {
+        toast.success('تم إرسال طلب إلغاء التحويل للموافقة بنجاح');
+      } else {
+        toast.success('تم إلغاء التحويل بنجاح');
+      }
     },
     onError: (err) => toast.error(err.message || 'فشل إلغاء التحويل')
   });
@@ -330,7 +339,7 @@ export function TransfersPage() {
               إلغاء
             </Button>
             <Button form="transfer-form" type="submit" isLoading={isSubmitting}>
-              حفظ
+              {isSuperAdmin ? 'تنفيذ التحويل' : 'إرسال طلب'}
             </Button>
           </div>
         }>
@@ -519,7 +528,7 @@ export function TransfersPage() {
             }}
             isLoading={cancelMutation.isPending}>
             
-              تأكيد الإلغاء
+              {isSuperAdmin ? 'تأكيد الإلغاء' : 'إرسال طلب الإلغاء'}
             </Button>
           </div>
         }>

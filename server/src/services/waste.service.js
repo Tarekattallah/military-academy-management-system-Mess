@@ -1,4 +1,3 @@
-const mongoose = require('mongoose');
 const wasteRepository = require('../repositories/waste.repository');
 const batchRepository = require('../repositories/batch.repository');
 const inventoryTransactionService = require('./inventoryTransaction.service');
@@ -218,13 +217,15 @@ const wasteService = {
       for (const item of waste.items) {
         const { product, batch: batchId, quantity } = item;
 
+        const productId = product._id ? product._id.toString() : product.toString();
+
         // ── Create a reversal transaction that adds quantity back ──────────
         // Waste is a deduction (waste: -1 direction), so we need a reversal
         // transaction (reversal: +1 direction) to add the quantity back
         await inventoryTransactionService.create({
           batch: batchId,
-          product,
-          warehouse: waste.warehouse,
+          product: productId,
+          warehouse: whId,
           transactionType: 'reversal',
           quantity,
           unitCost: 0,
@@ -237,12 +238,11 @@ const wasteService = {
       }
 
       // ── Update the waste status to cancelled ────────────────────────────
-      await wasteRepository.updateById(waste._id, {
-        status: 'cancelled',
-        notes: waste.notes
-          ? `${waste.notes} | CANCELLED: ${reason || 'No reason provided'}`
-          : `CANCELLED: ${reason || 'No reason provided'}`,
-      }, session);
+      waste.status = 'cancelled';
+      waste.notes = waste.notes
+        ? `${waste.notes} | CANCELLED: ${reason || 'No reason provided'}`
+        : `CANCELLED: ${reason || 'No reason provided'}`;
+      await waste.save({ session });
 
       // await session.commitTransaction();
       return wasteRepository.findById(waste._id);

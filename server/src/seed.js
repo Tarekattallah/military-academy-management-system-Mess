@@ -54,6 +54,8 @@ const ROLE_DEFS = [
       'reservations:consume',
       'meal-distributions:complete',
       'meal-distributions:cancel',
+      'approval-requests:view',
+      'approval-requests:manage',
     ],
   },
   {
@@ -209,7 +211,10 @@ async function seed() {
     { code: 'reservations:consume', module: 'reservations', action: 'consume' },
     { code: 'meal-distributions:complete', module: 'meal-distributions', action: 'complete' },
     { code: 'meal-distributions:cancel', module: 'meal-distributions', action: 'cancel' },
+    { code: 'approval-requests:view', module: 'approval-requests', action: 'view' },
+    { code: 'approval-requests:manage', module: 'approval-requests', action: 'manage' },
   ];
+
 
   for (const doc of [...permissionDocs, ...CUSTOM_PERMISSIONS]) {
     await Permission.updateOne({ code: doc.code }, { $setOnInsert: doc }, { upsert: true });

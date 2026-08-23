@@ -30,6 +30,7 @@ const settingsRoutes = require('./settings.routes');
 const dailyClosingRoutes = require('./dailyClosing.routes');
 const purchaseRequestRoutes = require('./purchaseRequest.routes');
 const purchaseOrderRoutes = require('./purchaseOrder.routes');
+const approvalRequestRoutes = require('./approvalRequest.routes');
 
 const router = express.Router();
 
@@ -67,5 +68,6 @@ router.use('/settings', settingsRoutes);
 router.use('/daily-closings', dailyClosingRoutes);
 router.use('/purchase-requests', purchaseRequestRoutes);
 router.use('/purchase-orders', purchaseOrderRoutes);
+router.use('/approval-requests', approvalRequestRoutes);
 
 module.exports = router;

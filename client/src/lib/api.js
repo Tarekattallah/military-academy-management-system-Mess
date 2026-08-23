@@ -8,4 +8,15 @@ const api = axios.create({
   }
 });
 
+// Propagate isApprovalRequest flag from 202 responses into the nested data object
+// so that mutation onSuccess handlers can detect approval requests via res?.isApprovalRequest
+api.interceptors.response.use((response) => {
+  if (response.data?.isApprovalRequest) {
+    if (response.data.data && typeof response.data.data === 'object') {
+      response.data.data.isApprovalRequest = true;
+    }
+  }
+  return response;
+});
+
 export default api;

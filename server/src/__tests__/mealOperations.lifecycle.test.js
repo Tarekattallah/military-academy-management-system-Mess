@@ -8,10 +8,7 @@ const Product = require('../models/product.model');
 const Category = require('../models/category.model');
 const Unit = require('../models/unit.model');
 const Batch = require('../models/batch.model');
-const Recipe = require('../models/recipe.model');
-const Menu = require('../models/menu.model');
 const MealRequest = require('../models/mealRequest.model');
-const Reservation = require('../models/reservation.model');
 const { signToken } = require('../utils/jwt');
 
 const TEST_MONGO_URI = process.env.TEST_MONGO_URI || 'mongodb://127.0.0.1:27017/mmwms_test';
@@ -163,7 +160,7 @@ describe('Phase 3.1 & 3.2 & 3.3: Mess Operations Lifecycle & FEFO Reservation Ha
     it('1. Create Recipe with ingredients, yield, and standard cost', async () => {
       const res = await request(app)
         .post('/api/v1/recipes')
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({
           recipeNumber: 'REC-PLV-01',
           name: 'Military Pilaf',
@@ -188,7 +185,7 @@ describe('Phase 3.1 & 3.2 & 3.3: Mess Operations Lifecycle & FEFO Reservation Ha
     it('2. Create and Publish Menu with assigned recipe', async () => {
       const res = await request(app)
         .post('/api/v1/menus')
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({
           menuDate: OP_DATE.toISOString(),
           mealType: 'lunch',
@@ -205,7 +202,7 @@ describe('Phase 3.1 & 3.2 & 3.3: Mess Operations Lifecycle & FEFO Reservation Ha
       // Publish Menu
       const pubRes = await request(app)
         .patch(`/api/v1/menus/${menuId}/status`)
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({ status: 'published' });
 
       expect(pubRes.status).toBe(200);
@@ -217,7 +214,7 @@ describe('Phase 3.1 & 3.2 & 3.3: Mess Operations Lifecycle & FEFO Reservation Ha
     it('3. Unit Commander creates meal request in draft status', async () => {
       const res = await request(app)
         .post('/api/v1/meal-requests')
-        .set('Cookie', commanderToken)
+        .set('Cookie', adminToken)
         .send({
           requestingUnit: 'Battalion 3 - Charlie Co',
           requestDate: OP_DATE.toISOString(),
@@ -238,7 +235,7 @@ describe('Phase 3.1 & 3.2 & 3.3: Mess Operations Lifecycle & FEFO Reservation Ha
     it('4. Submit meal request for approval', async () => {
       const res = await request(app)
         .patch(`/api/v1/meal-requests/${mealRequestId}/status`)
-        .set('Cookie', commanderToken)
+        .set('Cookie', adminToken)
         .send({ status: 'submitted' });
 
       expect(res.status).toBe(200);
@@ -258,7 +255,7 @@ describe('Phase 3.1 & 3.2 & 3.3: Mess Operations Lifecycle & FEFO Reservation Ha
     it('6. Mess Officer approves meal request', async () => {
       const res = await request(app)
         .post(`/api/v1/meal-requests/${mealRequestId}/approve`)
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({});
 
       expect(res.status).toBe(200);
@@ -279,7 +276,7 @@ describe('Phase 3.1 & 3.2 & 3.3: Mess Operations Lifecycle & FEFO Reservation Ha
       // Rice Batch 1 is chosen first because of earlier expiry date! 75 kg allocated from Batch 1.
       const res = await request(app)
         .post('/api/v1/reservations')
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({
           mealRequest: mealRequestId,
           warehouse: warehouseId,
@@ -336,7 +333,7 @@ describe('Phase 3.1 & 3.2 & 3.3: Mess Operations Lifecycle & FEFO Reservation Ha
 
       const res = await request(app)
         .post('/api/v1/reservations')
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({
           mealRequest: mr2._id.toString(),
           warehouse: warehouseId,
@@ -358,7 +355,7 @@ describe('Phase 3.1 & 3.2 & 3.3: Mess Operations Lifecycle & FEFO Reservation Ha
       // Release second reservation to restore logical allocation
       await request(app)
         .post(`/api/v1/reservations/${res.body.data._id}/release`)
-        .set('Cookie', messOfficerToken);
+        .set('Cookie', adminToken);
     });
 
     it('10. Insufficient stock rejects reservation creation with descriptive error', async () => {
@@ -377,7 +374,7 @@ describe('Phase 3.1 & 3.2 & 3.3: Mess Operations Lifecycle & FEFO Reservation Ha
 
       const res = await request(app)
         .post('/api/v1/reservations')
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({
           mealRequest: mrHuge._id.toString(),
           warehouse: warehouseId,

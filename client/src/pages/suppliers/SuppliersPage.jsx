@@ -36,7 +36,8 @@ const supplierSchema = z.object({
 
 export function SuppliersPage() {
   const queryClient = useQueryClient();
-  const { hasPermission } = useAuth();
+  const { hasPermission, user } = useAuth();
+  const isSuperAdmin = user?.roles?.some(r => r.key === 'super_admin' || r.name === 'Super Administrator');
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -52,10 +53,11 @@ export function SuppliersPage() {
 
   const createMutation = useMutation({
     mutationFn: createSupplier,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['suppliers'] });
       setOpen(false);
-      toast.success('تم إنشاء المورد بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء المورد للموافقة');
+      else toast.success('تم إنشاء المورد بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء المورد')
   });
@@ -64,20 +66,22 @@ export function SuppliersPage() {
     mutationFn: ({ id, data }) => {
       return updateSupplier(id, data);
     },
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['suppliers'] });
       setOpen(false);
-      toast.success('تم تحديث المورد بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل المورد للموافقة');
+      else toast.success('تم تحديث المورد بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث المورد')
   });
 
   const deleteMutation = useMutation({
     mutationFn: deleteSupplier,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['suppliers'] });
       setDeleteTarget(null);
-      toast.success('تم حذف المورد بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب حذف المورد للموافقة');
+      else toast.success('تم حذف المورد بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل حذف المورد')
   });
@@ -267,7 +271,7 @@ export function SuppliersPage() {
               إلغاء
             </Button>
             <Button form="supplier-form" type="submit" isLoading={isSubmitting}>
-              حفظ
+              {isSuperAdmin ? 'حفظ' : 'إرسال طلب'}
             </Button>
           </div>
         }>
@@ -332,7 +336,7 @@ export function SuppliersPage() {
             onClick={() => deleteTarget && deleteMutation.mutate(deleteTarget._id)}
             isLoading={deleteMutation.isPending}>
             
-              حذف
+              {isSuperAdmin ? 'حذف' : 'طلب حذف'}
             </Button>
           </div>
         } />

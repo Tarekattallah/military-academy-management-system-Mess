@@ -24,6 +24,7 @@ import {
 
 import { Label } from '../../components/ui/Input';
 import { LogoLoader } from '../../components/ui/LogoLoader';
+import { useAuth } from '../../contexts/AuthContext';
 
 const unitSchema = z.object({
   name: z.string().trim().min(1, 'الاسم مطلوب').max(50),
@@ -55,6 +56,8 @@ const categoryOptions = [
 
 export function UnitsPage() {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
+  const isSuperAdmin = user?.roles?.some(r => r.key === 'super_admin' || r.name === 'Super Administrator');
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -66,33 +69,36 @@ export function UnitsPage() {
 
   const createMutation = useMutation({
     mutationFn: createUnit,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['units'] });
       setOpen(false);
-      toast.success('تم إنشاء الوحدة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء الوحدة للموافقة');
+      else toast.success('تم إنشاء الوحدة بنجاح');
     },
-    onError: () => toast.error('فشل إنشاء الوحدة')
+    onError: (err) => toast.error(err.message || 'فشل إنشاء الوحدة')
   });
 
   const updateMutation = useMutation({
     mutationFn: ({ id, data }) => updateUnit(id, data),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['units'] });
       setOpen(false);
       setEditing(null);
-      toast.success('تم تحديث الوحدة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل الوحدة للموافقة');
+      else toast.success('تم تحديث الوحدة بنجاح');
     },
-    onError: () => toast.error('فشل تحديث الوحدة')
+    onError: (err) => toast.error(err.message || 'فشل تحديث الوحدة')
   });
 
   const deleteMutation = useMutation({
     mutationFn: deleteUnit,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['units'] });
       setDeleteTarget(null);
-      toast.success('تم حذف الوحدة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب حذف الوحدة للموافقة');
+      else toast.success('تم حذف الوحدة بنجاح');
     },
-    onError: () => toast.error('فشل حذف الوحدة')
+    onError: (err) => toast.error(err.message || 'فشل حذف الوحدة')
   });
 
   const {
@@ -221,7 +227,7 @@ export function UnitsPage() {
               إلغاء
             </Button>
             <Button form="unit-form" type="submit" isLoading={isSubmitting}>
-              حفظ
+              {isSuperAdmin ? 'حفظ' : 'إرسال طلب'}
             </Button>
           </div>
         }>
@@ -278,7 +284,7 @@ export function UnitsPage() {
             onClick={() => deleteTarget && deleteMutation.mutate(deleteTarget._id)}
             isLoading={deleteMutation.isPending}>
             
-              حذف
+              {isSuperAdmin ? 'حذف' : 'طلب حذف'}
             </Button>
           </div>
         } />

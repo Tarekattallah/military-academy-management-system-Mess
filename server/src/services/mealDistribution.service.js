@@ -1,4 +1,3 @@
-const mongoose = require('mongoose');
 const mealDistributionRepository = require('../repositories/mealDistribution.repository');
 const Reservation = require('../models/reservation.model');
 const MealRequest = require('../models/mealRequest.model');

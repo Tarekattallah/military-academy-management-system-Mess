@@ -1,4 +1,3 @@
-const mongoose = require('mongoose');
 const Product = require('../models/product.model');
 const Warehouse = require('../models/warehouse.model');
 const Supplier = require('../models/supplier.model');

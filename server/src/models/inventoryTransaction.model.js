@@ -32,6 +32,7 @@ const inventoryTransactionSchema = new mongoose.Schema(
         'reservation',
         'reservation_cancel',
         'cancellation',
+        'reversal',
       ],
     },
     module: {

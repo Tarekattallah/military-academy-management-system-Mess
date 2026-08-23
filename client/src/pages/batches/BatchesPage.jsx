@@ -118,11 +118,12 @@ export function BatchesPage() {
       if (!user) throw new Error('User not authenticated');
       return createBatch(payload);
     },
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['batches'] });
       setOpen(false);
       reset(emptyForm);
-      toast.success('تم إنشاء الدفعة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء الدفعة للموافقة');
+      else toast.success('تم إنشاء الدفعة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء الدفعة')
   });
@@ -132,21 +133,23 @@ export function BatchesPage() {
       if (!user) throw new Error('User not authenticated');
       return updateBatch(id, payload);
     },
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['batches'] });
       setEditTarget(null);
       reset(emptyForm);
-      toast.success('تم تحديث الدفعة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل الدفعة للموافقة');
+      else toast.success('تم تحديث الدفعة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث الدفعة')
   });
 
   const deleteMutation = useMutation({
     mutationFn: (id) => deleteBatch(id),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['batches'] });
       setDeleteTarget(null);
-      toast.success('تم حذف الدفعة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب حذف الدفعة للموافقة');
+      else toast.success('تم حذف الدفعة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل حذف الدفعة')
   });
@@ -156,10 +159,11 @@ export function BatchesPage() {
       if (!user) throw new Error('User not authenticated');
       return updateBatch(id, { status });
     },
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['batches'] });
       setStatusUpdateTarget(null);
-      toast.success('تم تحديث حالة الدفعة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تحديث حالة الدفعة للموافقة');
+      else toast.success('تم تحديث حالة الدفعة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث حالة الدفعة')
   });

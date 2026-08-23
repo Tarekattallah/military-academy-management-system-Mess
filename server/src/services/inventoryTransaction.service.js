@@ -1,4 +1,3 @@
-const mongoose = require('mongoose');
 const inventoryTransactionRepository = require('../repositories/inventoryTransaction.repository');
 const batchRepository = require('../repositories/batch.repository');
 const Product = require('../models/product.model');

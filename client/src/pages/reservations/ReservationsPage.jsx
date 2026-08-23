@@ -94,34 +94,37 @@ export function ReservationsPage() {
 
   const createMutation = useMutation({
     mutationFn: createReservation,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['reservations'] });
       setOpen(false);
-      toast.success('تم إنشاء الحجز بنجاح وحجز الدفعات من المستودع');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء الحجز للموافقة');
+      else toast.success('تم إنشاء الحجز بنجاح وحجز الدفعات من المستودع');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء الحجز (قد يكون المخزون غير كافٍ)')
   });
 
   const releaseMutation = useMutation({
     mutationFn: ({ id, notes }) => releaseReservation(id, notes),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['reservations'] });
       setReleaseId(null);
       setReleaseNotes('');
       setViewTarget(null);
-      toast.success('تم إلغاء وتحرير الحجز وإرجاع الكميات للمخزون');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تحرير الحجز للموافقة');
+      else toast.success('تم إلغاء وتحرير الحجز وإرجاع الكميات للمخزون');
     },
     onError: (err) => toast.error(err.message || 'فشل تحرير الحجز')
   });
 
   const consumeMutation = useMutation({
     mutationFn: ({ id, notes }) => consumeReservation(id, notes),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['reservations'] });
       setConsumeId(null);
       setConsumeNotes('');
       setViewTarget(null);
-      toast.success('تم صرف واستهلاك الحجز بنجاح وتحديث كميات الدفعات');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب استهلاك الحجز للموافقة');
+      else toast.success('تم صرف واستهلاك الحجز بنجاح وتحديث كميات الدفعات');
     },
     onError: (err) => toast.error(err.message || 'فشل استهلاك الحجز')
   });

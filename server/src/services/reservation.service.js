@@ -1,7 +1,5 @@
-const mongoose = require('mongoose');
 const reservationRepository = require('../repositories/reservation.repository');
 const MealRequest = require('../models/mealRequest.model');
-const Menu = require('../models/menu.model');
 const Recipe = require('../models/recipe.model');
 const Batch = require('../models/batch.model');
 const Warehouse = require('../models/warehouse.model');
@@ -25,7 +23,7 @@ async function getExistingReservationQuantitiesByBatch(warehouseId) {
   const aggregation = await Reservation.aggregate([
     {
       $match: {
-        warehouse: new mongoose.Types.ObjectId(warehouseId),
+        warehouse: new require('mongoose').Types.ObjectId(warehouseId),
         status: { $in: ['draft', 'reserved'] },
       },
     },

@@ -10,6 +10,7 @@ const {
 } = require('../validations/dailyClosing.validation');
 const authenticate = require('../middlewares/authenticate');
 const authorize = require('../middlewares/authorize');
+const requireGlobalApproval = require('../middlewares/requireGlobalApproval');
 
 const router = express.Router();
 
@@ -42,6 +43,7 @@ router.post(
   '/:id/reconcile',
   authorize('inventory-transactions:view'),
   validate(startReconciliation, 'params'),
+  requireGlobalApproval('DAILY_CLOSING_RECONCILE'),
   dailyClosingController.startReconciliation
 );
 

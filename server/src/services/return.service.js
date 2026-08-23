@@ -1,4 +1,3 @@
-const mongoose = require('mongoose');
 const returnRepository = require('../repositories/return.repository');
 const batchRepository = require('../repositories/batch.repository');
 const inventoryTransactionService = require('./inventoryTransaction.service');
@@ -300,12 +299,15 @@ const returnService = {
       const reversalType = returnDoc.returnType === 'return_to_supplier' ? 'reversal' : 'cancellation';
 
       for (const item of returnDoc.items) {
-        const { product, batch: batchId, quantity } = item;
+        const productId = item.product._id ? item.product._id.toString() : item.product.toString();
+        const batchId = item.batch._id ? item.batch._id.toString() : item.batch.toString();
+        const warehouseId = returnDoc.warehouse._id ? returnDoc.warehouse._id.toString() : returnDoc.warehouse.toString();
+        const { quantity } = item;
 
         await inventoryTransactionService.create({
           batch: batchId,
-          product,
-          warehouse: returnDoc.warehouse,
+          product: productId,
+          warehouse: warehouseId,
           transactionType: reversalType,
           quantity,
           unitCost: 0,

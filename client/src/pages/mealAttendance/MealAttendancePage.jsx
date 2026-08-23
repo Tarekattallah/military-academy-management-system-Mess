@@ -109,33 +109,36 @@ export function MealAttendancePage() {
 
   const createMutation = useMutation({
     mutationFn: createMealDistribution,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['meal-distributions'] });
       setOpen(false);
-      toast.success('تم البدء في تحضير وتوزيع الوجبة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب التوزيع للموافقة');
+      else toast.success('تم البدء في تحضير وتوزيع الوجبة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل البدء في التوزيع')
   });
 
   const completeMutation = useMutation({
     mutationFn: ({ id, data }) => completeMealDistribution(id, data),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['meal-distributions'] });
       setCompleteTarget(null);
       setViewTarget(null);
-      toast.success('تم إنهاء التوزيع وخصم الكميات من المخزون بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنهاء التوزيع للموافقة');
+      else toast.success('تم إنهاء التوزيع وخصم الكميات من المخزون بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنهاء التوزيع')
   });
 
   const cancelMutation = useMutation({
     mutationFn: ({ id, reason }) => cancelMealDistribution(id, reason),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['meal-distributions'] });
       setCancelId(null);
       setCancelReason('');
       setViewTarget(null);
-      toast.success('تم إلغاء التوزيع بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إلغاء التوزيع للموافقة');
+      else toast.success('تم إلغاء التوزيع بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إلغاء التوزيع')
   });

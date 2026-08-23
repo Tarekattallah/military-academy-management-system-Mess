@@ -34,8 +34,6 @@ const authService = {
     const token = signToken({
       sub: user._id.toString(),
       username: user.username,
-      roles: roleNames,
-      permissions: permissionCodes,
     });
 
     await userRepository.touchLastLogin(user._id);

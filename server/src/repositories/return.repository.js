@@ -24,6 +24,12 @@ const returnRepository = {
       .populate('items.batch', 'batchNumber')
       .sort({ returnDate: -1 });
   },
+
+  updateById(id, data, session) {
+    const options = { new: true };
+    if (session) options.session = session;
+    return Return.findByIdAndUpdate(id, data, options);
+  },
 };
 
 module.exports = returnRepository;

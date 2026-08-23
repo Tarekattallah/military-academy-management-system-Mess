@@ -170,7 +170,7 @@ describe('Phase 3.4: Live Meal Distribution, Snapshot Immutability, Atomic Deple
   it('1. Create Meal Distribution in draft status with immutable recipe snapshot', async () => {
     const res = await request(app)
       .post('/api/v1/meal-distributions')
-      .set('Cookie', messOfficerToken)
+      .set('Cookie', adminToken)
       .send({
         reservation: reservationId,
         notes: 'Live lunch distribution for Troop Bravo',
@@ -209,7 +209,7 @@ describe('Phase 3.4: Live Meal Distribution, Snapshot Immutability, Atomic Deple
   it('3. Transition status from draft to in_progress', async () => {
     const res = await request(app)
       .patch(`/api/v1/meal-distributions/${distributionId}/status`)
-      .set('Cookie', messOfficerToken)
+      .set('Cookie', adminToken)
       .send({ status: 'in_progress' });
 
     expect(res.status).toBe(200);
@@ -220,7 +220,7 @@ describe('Phase 3.4: Live Meal Distribution, Snapshot Immutability, Atomic Deple
   it('4. Block completion when closed-loop reconciliation does not balance (issued != actual + waste + return)', async () => {
     const res = await request(app)
       .post(`/api/v1/meal-distributions/${distributionId}/complete`)
-      .set('Cookie', messOfficerToken)
+      .set('Cookie', adminToken)
       .send({
         actualServings: 90,
         items: [{
@@ -240,7 +240,7 @@ describe('Phase 3.4: Live Meal Distribution, Snapshot Immutability, Atomic Deple
   it('5. Block completion when actualServings exceeds plannedServings', async () => {
     const res = await request(app)
       .post(`/api/v1/meal-distributions/${distributionId}/complete`)
-      .set('Cookie', messOfficerToken)
+      .set('Cookie', adminToken)
       .send({
         actualServings: 150, // planned was 100
         items: [{
@@ -271,7 +271,7 @@ describe('Phase 3.4: Live Meal Distribution, Snapshot Immutability, Atomic Deple
 
     const res = await request(app)
       .post(`/api/v1/meal-distributions/${distributionId}/complete`)
-      .set('Cookie', messOfficerToken)
+      .set('Cookie', adminToken)
       .send({
         actualServings: 90,
         items: [{
@@ -326,7 +326,7 @@ describe('Phase 3.4: Live Meal Distribution, Snapshot Immutability, Atomic Deple
   it('7. Cannot re-complete or cancel an already COMPLETED distribution', async () => {
     const res = await request(app)
       .post(`/api/v1/meal-distributions/${distributionId}/cancel`)
-      .set('Cookie', messOfficerToken)
+      .set('Cookie', adminToken)
       .send({ reason: 'Try cancel completed' });
 
     expect(res.status).toBe(400);
@@ -381,7 +381,7 @@ describe('Phase 3.4: Live Meal Distribution, Snapshot Immutability, Atomic Deple
 
     const cancelRes = await request(app)
       .post(`/api/v1/meal-distributions/${distCancel._id}/cancel`)
-      .set('Cookie', messOfficerToken)
+      .set('Cookie', adminToken)
       .send({ reason: 'Field exercise cancelled due to bad weather' });
 
     expect(cancelRes.status).toBe(200);

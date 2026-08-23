@@ -77,9 +77,10 @@ export function DailyClosingPage() {
 
   const reconcileMutation = useMutation({
     mutationFn: (id) => startReconciliation(id),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['dailyClosings'] });
-      toast.success('تم التسوية بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب التسوية للموافقة');
+      else toast.success('تم التسوية بنجاح');
     },
     onError: handleError
   });

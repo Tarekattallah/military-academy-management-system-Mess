@@ -12,6 +12,7 @@ import { AppLayout } from '../../components/layout/AppLayout';
 import { Plus, Pencil, Trash2, Download } from 'lucide-react';
 import { exportToCSV } from '../../lib/csvExport';
 import { toast } from 'sonner';
+import { useAuth } from '../../contexts/AuthContext';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -41,6 +42,8 @@ const emptyForm = {
 
 export function CategoriesPage() {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
+  const isSuperAdmin = user?.roles?.some(r => r.key === 'super_admin' || r.name === 'Super Administrator');
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -52,33 +55,36 @@ export function CategoriesPage() {
 
   const createMutation = useMutation({
     mutationFn: createCategory,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
       setOpen(false);
-      toast.success('تم إنشاء التصنيف بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء التصنيف للموافقة');
+      else toast.success('تم إنشاء التصنيف بنجاح');
     },
-    onError: () => toast.error('فشل إنشاء التصنيف')
+    onError: (err) => toast.error(err.message || 'فشل إنشاء التصنيف')
   });
 
   const updateMutation = useMutation({
     mutationFn: ({ id, data }) => updateCategory(id, data),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
       setOpen(false);
       setEditing(null);
-      toast.success('تم تحديث التصنيف بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل التصنيف للموافقة');
+      else toast.success('تم تحديث التصنيف بنجاح');
     },
-    onError: () => toast.error('فشل تحديث التصنيف')
+    onError: (err) => toast.error(err.message || 'فشل تحديث التصنيف')
   });
 
   const deleteMutation = useMutation({
     mutationFn: deleteCategory,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
       setDeleteTarget(null);
-      toast.success('تم حذف التصنيف بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب حذف التصنيف للموافقة');
+      else toast.success('تم حذف التصنيف بنجاح');
     },
-    onError: () => toast.error('فشل حذف التصنيف')
+    onError: (err) => toast.error(err.message || 'فشل حذف التصنيف')
   });
 
   const {
@@ -211,7 +217,7 @@ export function CategoriesPage() {
               إلغاء
             </Button>
             <Button form="category-form" type="submit" isLoading={isSubmitting}>
-              حفظ
+              {isSuperAdmin ? 'حفظ' : 'إرسال طلب'}
             </Button>
           </div>
         }>
@@ -252,7 +258,7 @@ export function CategoriesPage() {
             onClick={() => deleteTarget && deleteMutation.mutate(deleteTarget._id)}
             isLoading={deleteMutation.isPending}>
             
-              حذف
+              {isSuperAdmin ? 'حذف' : 'طلب حذف'}
             </Button>
           </div>
         } />

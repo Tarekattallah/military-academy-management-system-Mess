@@ -22,7 +22,9 @@ export function SelectField({
   options,
   required,
   error,
-  className
+  className,
+  onChange,
+  disabled
 }) {
   return (
     <div className={cn('flex flex-col gap-2', className)}>
@@ -36,7 +38,13 @@ export function SelectField({
         control={control}
         name={name}
         render={({ field }) =>
-        <SelectPrimitive.Root value={field.value} onValueChange={field.onChange}>
+        <SelectPrimitive.Root 
+          value={field.value} 
+          disabled={disabled}
+          onValueChange={(val) => {
+            field.onChange(val);
+            if (onChange) onChange(val);
+          }}>
             <SelectPrimitive.Trigger
             className={cn(
               'flex h-9 w-full items-center justify-between rounded-md border border-input bg-card px-3 py-1 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50',

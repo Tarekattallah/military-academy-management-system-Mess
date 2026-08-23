@@ -122,27 +122,38 @@ export function ReturnsPage() {
     enabled: open
   });
 
+  const isSuperAdmin = user?.roles?.some((r) =>
+    typeof r === 'string'
+      ? r === 'Super Administrator' || r === 'super_admin'
+      : r?.key === 'super_admin' || r?.name === 'Super Administrator'
+  );
+
   const createMutation = useMutation({
-    mutationFn: (payload) => {
-      if (!user) throw new Error('User not authenticated');
-      return createReturn(payload);
-    },
-    onSuccess: () => {
+    mutationFn: (data) => createReturn(data),
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['returns'] });
       setOpen(false);
       reset(emptyForm);
-      toast.success('تم إنشاء الإرجاع بنجاح');
+      if (res?.isApprovalRequest) {
+        toast.info('تم إرسال طلب الإرجاع للاعتماد بنجاح');
+      } else {
+        toast.success('تم إنشاء الإرجاع بنجاح');
+      }
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء الإرجاع')
   });
 
   const cancelMutation = useMutation({
     mutationFn: ({ id, reason }) => cancelReturn(id, reason),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['returns'] });
       setCancelTarget(null);
       setCancelReason('');
-      toast.success('تم إلغاء الإرجاع بنجاح');
+      if (res?.isApprovalRequest) {
+        toast.info('تم إرسال طلب إلغاء الإرجاع للاعتماد بنجاح');
+      } else {
+        toast.success('تم إلغاء الإرجاع بنجاح');
+      }
     },
     onError: (err) => toast.error(err.message || 'فشل إلغاء الإرجاع')
   });
@@ -298,7 +309,7 @@ export function ReturnsPage() {
       <Dialog open={open} onOpenChange={setOpen} title="إرجاع جديد" description="إدخال بيانات الإرجاع"
       footer={<div className="flex justify-end gap-2">
           <Button variant="outline" onClick={() => setOpen(false)} disabled={createMutation.isPending}>إلغاء</Button>
-          <Button form="return-form" type="submit" isLoading={createMutation.isPending}>حفظ</Button>
+          <Button form="return-form" type="submit" isLoading={createMutation.isPending}>{isSuperAdmin ? 'حفظ' : 'إرسال طلب إرجاع'}</Button>
         </div>}>
         
         <form id="return-form" onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -425,7 +436,7 @@ export function ReturnsPage() {
             }}
             isLoading={cancelMutation.isPending}>
             
-              تأكيد الإلغاء
+              {isSuperAdmin ? 'تأكيد الإلغاء' : 'إرسال طلب إلغاء'}
             </Button>
           </div>
         }>

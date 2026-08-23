@@ -17,6 +17,7 @@ import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LogoLoader } from '../../components/ui/LogoLoader';
+import { useAuth } from '../../contexts/AuthContext';
 import {
   getProducts,
   getCategories,
@@ -62,6 +63,8 @@ const emptyForm = {
 
 export function ProductsPage() {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
+  const isSuperAdmin = user?.roles?.some(r => r.key === 'super_admin' || r.name === 'Super Administrator');
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -88,33 +91,36 @@ export function ProductsPage() {
 
   const createMutation = useMutation({
     mutationFn: createProduct,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['products'] });
       setOpen(false);
-      toast.success('تم إنشاء المنتج بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء المنتج للموافقة');
+      else toast.success('تم إنشاء المنتج بنجاح');
     },
-    onError: () => toast.error('فشل إنشاء المنتج')
+    onError: (err) => toast.error(err.message || 'فشل إنشاء المنتج')
   });
 
   const updateMutation = useMutation({
     mutationFn: ({ id, data }) => updateProduct(id, data),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['products'] });
       setOpen(false);
       setEditing(null);
-      toast.success('تم تحديث المنتج بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل المنتج للموافقة');
+      else toast.success('تم تحديث المنتج بنجاح');
     },
-    onError: () => toast.error('فشل تحديث المنتج')
+    onError: (err) => toast.error(err.message || 'فشل تحديث المنتج')
   });
 
   const deleteMutation = useMutation({
     mutationFn: deleteProduct,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['products'] });
       setDeleteTarget(null);
-      toast.success('تم حذف المنتج بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب حذف المنتج للموافقة');
+      else toast.success('تم حذف المنتج بنجاح');
     },
-    onError: () => toast.error('فشل حذف المنتج')
+    onError: (err) => toast.error(err.message || 'فشل حذف المنتج')
   });
 
   const {
@@ -289,7 +295,7 @@ export function ProductsPage() {
               إلغاء
             </Button>
             <Button form="product-form" type="submit" isLoading={isSubmitting}>
-              حفظ
+              {isSuperAdmin ? 'حفظ' : 'إرسال طلب'}
             </Button>
           </div>
         }>
@@ -391,7 +397,7 @@ export function ProductsPage() {
             onClick={() => deleteTarget && deleteMutation.mutate(deleteTarget._id)}
             isLoading={deleteMutation.isPending}>
             
-              حذف
+              {isSuperAdmin ? 'حذف' : 'طلب حذف'}
             </Button>
           </div>
         } />

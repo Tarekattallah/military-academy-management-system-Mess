@@ -128,11 +128,12 @@ export function InventoryPage() {
       if (!user) throw new Error('User not authenticated');
       return createInventoryTransaction({ ...payload, performedBy: user.id });
     },
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['inventory-transactions'] });
       setOpen(false);
       reset(emptyForm);
-      toast.success('تم إنشاء الحركة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء الحركة للموافقة');
+      else toast.success('تم إنشاء الحركة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء الحركة')
   });

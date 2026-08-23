@@ -1,7 +1,6 @@
 const express = require('express');
 const authenticate = require('../middlewares/authenticate');
 const Batch = require('../models/batch.model');
-const Product = require('../models/product.model');
 const MealRequest = require('../models/mealRequest.model');
 
 const router = express.Router();

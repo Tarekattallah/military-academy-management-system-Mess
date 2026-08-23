@@ -35,7 +35,8 @@ const warehouseSchema = z.object({
 
 export function WarehousesPage() {
   const queryClient = useQueryClient();
-  const { hasPermission } = useAuth();
+  const { hasPermission, user } = useAuth();
+  const isSuperAdmin = user?.roles?.some(r => r.key === 'super_admin' || r.name === 'Super Administrator');
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -51,10 +52,11 @@ export function WarehousesPage() {
 
   const createMutation = useMutation({
     mutationFn: createWarehouse,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['warehouses'] });
       setOpen(false);
-      toast.success('تم إنشاء المستودع بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء المستودع للموافقة');
+      else toast.success('تم إنشاء المستودع بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء المستودع')
   });
@@ -63,20 +65,22 @@ export function WarehousesPage() {
     mutationFn: ({ id, data }) => {
       return updateWarehouse(id, data);
     },
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['warehouses'] });
       setOpen(false);
-      toast.success('تم تحديث المستودع بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل المستودع للموافقة');
+      else toast.success('تم تحديث المستودع بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث المستودع')
   });
 
   const deleteMutation = useMutation({
     mutationFn: deleteWarehouse,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['warehouses'] });
       setDeleteTarget(null);
-      toast.success('تم حذف المستودع بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب حذف المستودع للموافقة');
+      else toast.success('تم حذف المستودع بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل حذف المستودع')
   });
@@ -266,7 +270,7 @@ export function WarehousesPage() {
               إلغاء
             </Button>
             <Button form="warehouse-form" type="submit" isLoading={isSubmitting}>
-              حفظ
+              {isSuperAdmin ? 'حفظ' : 'إرسال طلب'}
             </Button>
           </div>
         }>
@@ -327,7 +331,7 @@ export function WarehousesPage() {
             onClick={() => deleteTarget && deleteMutation.mutate(deleteTarget._id)}
             isLoading={deleteMutation.isPending}>
             
-              حذف
+              {isSuperAdmin ? 'حذف' : 'طلب حذف'}
             </Button>
           </div>
         } />

@@ -1,4 +1,3 @@
-const mongoose = require('mongoose');
 const transferRepository = require('../repositories/transfer.repository');
 const batchRepository = require('../repositories/batch.repository');
 const inventoryTransactionService = require('./inventoryTransaction.service');
@@ -264,15 +263,19 @@ const transferService = {
       // session.startTransaction();
 
       for (const item of transfer.items) {
-        const { product, sourceBatch, destinationBatchNumber, quantity } = item;
+        const productId = item.product._id ? item.product._id.toString() : item.product.toString();
+        const sourceBatchId = item.sourceBatch._id ? item.sourceBatch._id.toString() : item.sourceBatch.toString();
+        const srcWarehouseId = transfer.sourceWarehouse._id ? transfer.sourceWarehouse._id.toString() : transfer.sourceWarehouse.toString();
+        const dstWarehouseId = transfer.destinationWarehouse._id ? transfer.destinationWarehouse._id.toString() : transfer.destinationWarehouse.toString();
+        const { destinationBatchNumber, quantity } = item;
 
         // ── Reverse TRANSFER_OUT: add back to source batch ────────────────
-        // Create a cancellation transaction that adds quantity back to source batch
+        // Create a reversal transaction that adds quantity back to source batch
         await inventoryTransactionService.create({
-          batch: sourceBatch,
-          product,
-          warehouse: transfer.sourceWarehouse,
-          transactionType: 'cancellation',
+          batch: sourceBatchId,
+          product: productId,
+          warehouse: srcWarehouseId,
+          transactionType: 'reversal',
           quantity,
           unitCost: item.unitCost || 0,
           referenceType: 'Transfer',
@@ -284,12 +287,12 @@ const transferService = {
 
         // ── Reverse TRANSFER_IN: deduct from destination batch ────────────
         // Find the destination batch
-        const destinationBatch = await batchRepository.findByIdentifier(product, transfer.destinationWarehouse, destinationBatchNumber, session);
+        const destinationBatch = await batchRepository.findByIdentifier(productId, dstWarehouseId, destinationBatchNumber, session);
         if (destinationBatch) {
           await inventoryTransactionService.create({
             batch: destinationBatch._id,
-            product,
-            warehouse: transfer.destinationWarehouse,
+            product: productId,
+            warehouse: dstWarehouseId,
             transactionType: 'cancellation',
             quantity,
             unitCost: item.unitCost || 0,

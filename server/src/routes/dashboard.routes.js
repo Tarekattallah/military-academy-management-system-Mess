@@ -2,8 +2,6 @@ const express = require('express');
 const dashboardController = require('../controllers/dashboard.controller');
 const authenticate = require('../middlewares/authenticate');
 const authorize = require('../middlewares/authorize');
-const validate = require('../middlewares/validate');
-const dashboardValidation = require('../validations/dashboard.validation');
 
 const router = express.Router();
 

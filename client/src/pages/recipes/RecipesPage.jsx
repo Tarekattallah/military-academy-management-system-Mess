@@ -92,21 +92,23 @@ export function RecipesPage() {
 
   const createMutation = useMutation({
     mutationFn: createRecipe,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['recipes'] });
       setOpen(false);
-      toast.success('تم إنشاء الوصفة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء الوصفة للموافقة');
+      else toast.success('تم إنشاء الوصفة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء الوصفة')
   });
 
   const updateMutation = useMutation({
     mutationFn: ({ id, data }) => updateRecipe(id, data),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['recipes'] });
       setOpen(false);
       setEditing(null);
-      toast.success('تم تحديث الوصفة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل الوصفة للموافقة');
+      else toast.success('تم تحديث الوصفة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث الوصفة')
   });
@@ -114,9 +116,10 @@ export function RecipesPage() {
   const toggleStatusMutation = useMutation({
     mutationFn: ({ id, status }) =>
     updateRecipeStatus(id, { status }),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['recipes'] });
-      toast.success('تم تحديث حالة الوصفة بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تغيير حالة الوصفة للموافقة');
+      else toast.success('تم تحديث حالة الوصفة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث حالة الوصفة')
   });
@@ -400,6 +403,13 @@ export function RecipesPage() {
                     name={`items.${index}.product`}
                     placeholder="اختر المنتج"
                     options={products.map((p) => ({ value: p._id, label: p.name }))}
+                    onChange={(productId) => {
+                      const selectedProduct = products.find(p => p._id === productId);
+                      if (selectedProduct && selectedProduct.unit) {
+                        const unitId = typeof selectedProduct.unit === 'object' ? selectedProduct.unit._id : selectedProduct.unit;
+                        form.setValue(`items.${index}.unit`, unitId, { shouldValidate: true });
+                      }
+                    }}
                     error={form.formState.errors.items?.[index]?.product?.message} />
                   
                   </div>
@@ -418,6 +428,7 @@ export function RecipesPage() {
                     control={form.control}
                     name={`items.${index}.unit`}
                     placeholder="الوحدة"
+                    disabled
                     options={units.map((u) => ({ value: u._id, label: `${u.name} (${u.abbreviation})` }))}
                     error={form.formState.errors.items?.[index]?.unit?.message} />
                   

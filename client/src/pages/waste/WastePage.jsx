@@ -78,6 +78,7 @@ export function WastePage() {
 
   const canCreate = hasPermission('wastes:create');
   const canDelete = hasPermission('wastes:delete');
+  const isSuperAdmin = user?.roles?.some(r => r.key === 'super_admin' || r.name === 'Super Administrator');
 
   const { data: wastes = [], isLoading, error } = useQuery({
     queryKey: ['wastes'],
@@ -106,11 +107,15 @@ export function WastePage() {
       if (!user) throw new Error('User not authenticated');
       return createWaste(payload);
     },
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['wastes'] });
       setOpen(false);
       reset(emptyForm);
-      toast.success('تم إنشاء سجل الهالك بنجاح');
+      if (res?.isApprovalRequest) {
+        toast.success('تم إرسال طلب الهالك للموافقة بنجاح');
+      } else {
+        toast.success('تم إنشاء سجل الهالك بنجاح');
+      }
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء سجل الهالك')
   });
@@ -219,7 +224,9 @@ export function WastePage() {
       <Dialog open={open} onOpenChange={setOpen} title="تسجيل هالك جديد" description="إدخال بيانات الهالك"
       footer={<div className="flex justify-end gap-2">
           <Button variant="outline" onClick={() => setOpen(false)} disabled={createMutation.isPending}>إلغاء</Button>
-          <Button form="waste-form" type="submit" isLoading={createMutation.isPending}>حفظ</Button>
+          <Button form="waste-form" type="submit" isLoading={createMutation.isPending}>
+            {isSuperAdmin ? 'حفظ' : 'إرسال طلب'}
+          </Button>
         </div>}>
         
         <form id="waste-form" onSubmit={handleSubmit(onSubmit)} className="space-y-4">

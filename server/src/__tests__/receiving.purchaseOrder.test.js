@@ -7,7 +7,6 @@ const Warehouse = require('../models/warehouse.model');
 const Supplier = require('../models/supplier.model');
 const Product = require('../models/product.model');
 const Unit = require('../models/unit.model');
-const PurchaseRequest = require('../models/purchaseRequest.model');
 const PurchaseOrder = require('../models/purchaseOrder.model');
 const Receiving = require('../models/receiving.model');
 const Batch = require('../models/batch.model');

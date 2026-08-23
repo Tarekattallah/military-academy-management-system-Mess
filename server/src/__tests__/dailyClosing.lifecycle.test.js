@@ -7,8 +7,6 @@ const Warehouse = require('../models/warehouse.model');
 const Product = require('../models/product.model');
 const Unit = require('../models/unit.model');
 const Batch = require('../models/batch.model');
-const User = require('../models/user.model');
-const DailyClosing = require('../models/dailyClosing.model');
 const Reservation = require('../models/reservation.model');
 const Menu = require('../models/menu.model');
 const MealRequest = require('../models/mealRequest.model');
@@ -105,7 +103,7 @@ describe('Phase 2.0: Daily Closing Lifecycle Hardening & Validation', () => {
     it('1. Open first operational day (D1) with initial stock snapshot', async () => {
       const res = await request(app)
         .post('/api/v1/daily-closings/open')
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({
           warehouse: warehouseId,
           logicalDate: D1.toISOString(),
@@ -124,7 +122,7 @@ describe('Phase 2.0: Daily Closing Lifecycle Hardening & Validation', () => {
     it('2. Reject duplicate open for same warehouse and date', async () => {
       const res = await request(app)
         .post('/api/v1/daily-closings/open')
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({
           warehouse: warehouseId,
           logicalDate: D1.toISOString(),
@@ -137,7 +135,7 @@ describe('Phase 2.0: Daily Closing Lifecycle Hardening & Validation', () => {
     it('3. Reject opening D2 while D1 is still OPEN', async () => {
       const res = await request(app)
         .post('/api/v1/daily-closings/open')
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({
           warehouse: warehouseId,
           logicalDate: D2.toISOString(),
@@ -150,7 +148,7 @@ describe('Phase 2.0: Daily Closing Lifecycle Hardening & Validation', () => {
     it('4. Reject opening D3 when previous day D2 is missing', async () => {
       const res = await request(app)
         .post('/api/v1/daily-closings/open')
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({
           warehouse: warehouseId,
           logicalDate: D3.toISOString(),
@@ -212,7 +210,7 @@ describe('Phase 2.0: Daily Closing Lifecycle Hardening & Validation', () => {
     it('5. Block reconciliation when unresolved reservation exists on D1', async () => {
       const res = await request(app)
         .post(`/api/v1/daily-closings/${day1Id}/reconcile`)
-        .set('Cookie', messOfficerToken);
+        .set('Cookie', adminToken);
 
       expect(res.status).toBe(400);
       expect(res.body.message).toMatch(/unresolved reservations/i);
@@ -243,7 +241,7 @@ describe('Phase 2.0: Daily Closing Lifecycle Hardening & Validation', () => {
 
       const res = await request(app)
         .post(`/api/v1/daily-closings/${day1Id}/reconcile`)
-        .set('Cookie', messOfficerToken);
+        .set('Cookie', adminToken);
 
       expect(res.status).toBe(400);
       expect(res.body.message).toMatch(/exceed planned servings/i);
@@ -268,7 +266,7 @@ describe('Phase 2.0: Daily Closing Lifecycle Hardening & Validation', () => {
 
       const res = await request(app)
         .post(`/api/v1/daily-closings/${day1Id}/reconcile`)
-        .set('Cookie', messOfficerToken);
+        .set('Cookie', adminToken);
 
       expect(res.status).toBe(400);
       expect(res.body.message).toMatch(/discrepancies/i);
@@ -305,7 +303,7 @@ describe('Phase 2.0: Daily Closing Lifecycle Hardening & Validation', () => {
 
       const res = await request(app)
         .post(`/api/v1/daily-closings/${day1Id}/reconcile`)
-        .set('Cookie', messOfficerToken);
+        .set('Cookie', adminToken);
 
       expect(res.status).toBe(200);
       expect(res.body.status).toBe('success');
@@ -323,7 +321,7 @@ describe('Phase 2.0: Daily Closing Lifecycle Hardening & Validation', () => {
     it('9. Submit reconciliation for approval', async () => {
       const res = await request(app)
         .post(`/api/v1/daily-closings/${day1Id}/submit`)
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({ notes: 'Reconciliation verified without variance.' });
 
       expect(res.status).toBe(200);
@@ -371,7 +369,7 @@ describe('Phase 2.0: Daily Closing Lifecycle Hardening & Validation', () => {
     it('13. Open Day 2 successfully after Day 1 is CLOSED', async () => {
       const res = await request(app)
         .post('/api/v1/daily-closings/open')
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({
           warehouse: warehouseId,
           logicalDate: D2.toISOString(),
@@ -389,13 +387,13 @@ describe('Phase 2.0: Daily Closing Lifecycle Hardening & Validation', () => {
 
       const recRes = await request(app)
         .post(`/api/v1/daily-closings/${day2Id}/reconcile`)
-        .set('Cookie', messOfficerToken);
+        .set('Cookie', adminToken);
       expect(recRes.status).toBe(200);
       expect(recRes.body.data.status).toBe('RECONCILING');
 
       const subRes = await request(app)
         .post(`/api/v1/daily-closings/${day2Id}/submit`)
-        .set('Cookie', messOfficerToken)
+        .set('Cookie', adminToken)
         .send({ notes: 'Zero activity day.' });
       expect(subRes.status).toBe(200);
       expect(subRes.body.data.status).toBe('PENDING_APPROVAL');

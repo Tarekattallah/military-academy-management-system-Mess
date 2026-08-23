@@ -92,21 +92,23 @@ export function MenusPage() {
 
   const createMutation = useMutation({
     mutationFn: createMenu,
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['menus'] });
       setOpen(false);
-      toast.success('تم إنشاء قائمة الطعام بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء قائمة الطعام للموافقة');
+      else toast.success('تم إنشاء قائمة الطعام بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء قائمة الطعام')
   });
 
   const updateMutation = useMutation({
     mutationFn: ({ id, data }) => updateMenu(id, data),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['menus'] });
       setOpen(false);
       setEditing(null);
-      toast.success('تم تحديث قائمة الطعام بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل قائمة الطعام للموافقة');
+      else toast.success('تم تحديث قائمة الطعام بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث قائمة الطعام')
   });
@@ -114,9 +116,10 @@ export function MenusPage() {
   const updateStatusMutation = useMutation({
     mutationFn: ({ id, status }) =>
     updateMenuStatus(id, { status }),
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['menus'] });
-      toast.success('تم تحديث حالة قائمة الطعام بنجاح');
+      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تغيير حالة قائمة الطعام للموافقة');
+      else toast.success('تم تحديث حالة قائمة الطعام بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث حالة قائمة الطعام')
   });
