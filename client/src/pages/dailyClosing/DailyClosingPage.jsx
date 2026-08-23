@@ -15,6 +15,7 @@ import { MealSummary } from './components/MealSummary';
 import { CostSummary } from './components/CostSummary';
 import { ReconciliationSummary } from './components/ReconciliationSummary';
 
+import { showApprovalToast } from '../../lib/api';
 import {
   getWarehouses,
   getClosings,
@@ -79,7 +80,7 @@ export function DailyClosingPage() {
     mutationFn: (id) => startReconciliation(id),
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['dailyClosings'] });
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب التسوية للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم التسوية بنجاح');
     },
     onError: handleError

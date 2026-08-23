@@ -17,6 +17,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { useAuth } from '../../contexts/AuthContext';
 import { LogoLoader } from '../../components/ui/LogoLoader';
+import { showApprovalToast } from '../../lib/api';
 import {
   getReservations,
   createReservation,
@@ -97,7 +98,7 @@ export function ReservationsPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['reservations'] });
       setOpen(false);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء الحجز للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم إنشاء الحجز بنجاح وحجز الدفعات من المستودع');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء الحجز (قد يكون المخزون غير كافٍ)')
@@ -110,7 +111,7 @@ export function ReservationsPage() {
       setReleaseId(null);
       setReleaseNotes('');
       setViewTarget(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تحرير الحجز للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم إلغاء وتحرير الحجز وإرجاع الكميات للمخزون');
     },
     onError: (err) => toast.error(err.message || 'فشل تحرير الحجز')
@@ -123,7 +124,7 @@ export function ReservationsPage() {
       setConsumeId(null);
       setConsumeNotes('');
       setViewTarget(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب استهلاك الحجز للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم صرف واستهلاك الحجز بنجاح وتحديث كميات الدفعات');
     },
     onError: (err) => toast.error(err.message || 'فشل استهلاك الحجز')

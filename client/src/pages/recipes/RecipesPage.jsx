@@ -17,6 +17,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { useAuth } from '../../contexts/AuthContext';
 import { LogoLoader } from '../../components/ui/LogoLoader';
+import { showApprovalToast } from '../../lib/api';
 import {
   getRecipes,
   createRecipe,
@@ -95,7 +96,7 @@ export function RecipesPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['recipes'] });
       setOpen(false);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء الوصفة للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم إنشاء الوصفة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء الوصفة')
@@ -107,7 +108,7 @@ export function RecipesPage() {
       queryClient.invalidateQueries({ queryKey: ['recipes'] });
       setOpen(false);
       setEditing(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل الوصفة للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم تحديث الوصفة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث الوصفة')
@@ -118,7 +119,7 @@ export function RecipesPage() {
     updateRecipeStatus(id, { status }),
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['recipes'] });
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تغيير حالة الوصفة للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم تحديث حالة الوصفة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث حالة الوصفة')

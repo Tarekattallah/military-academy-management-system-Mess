@@ -17,6 +17,7 @@ import { Input } from '../../components/ui/Input';
 import { SelectField } from '../../components/ui/SelectField';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { LogoLoader } from '../../components/ui/LogoLoader';
+import { showApprovalToast } from '../../lib/api';
 import {
   getTransfers,
   getTransferById,
@@ -118,9 +119,7 @@ export function TransfersPage() {
       queryClient.invalidateQueries({ queryKey: ['transfers'] });
       setOpen(false);
       reset(emptyForm);
-      if (res?.isApprovalRequest) {
-        toast.success('تم إرسال طلب التحويل للموافقة بنجاح');
-      } else {
+      if (res?.isApprovalRequest) { showApprovalToast(); return; } else {
         toast.success('تم إنشاء التحويل بنجاح');
       }
     },
@@ -133,9 +132,7 @@ export function TransfersPage() {
       queryClient.invalidateQueries({ queryKey: ['transfers'] });
       setCancelTarget(null);
       setCancelReason('');
-      if (res?.isApprovalRequest) {
-        toast.success('تم إرسال طلب إلغاء التحويل للموافقة بنجاح');
-      } else {
+      if (res?.isApprovalRequest) { showApprovalToast(); return; } else {
         toast.success('تم إلغاء التحويل بنجاح');
       }
     },

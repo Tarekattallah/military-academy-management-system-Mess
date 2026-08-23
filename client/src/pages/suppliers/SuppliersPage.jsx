@@ -18,6 +18,7 @@ import { AppLayout } from '../../components/layout/AppLayout';
 import { useAuth } from '../../contexts/AuthContext';
 import { getSuppliers, createSupplier, updateSupplier, deleteSupplier } from '../../lib/api/entities';
 import { LogoLoader } from '../../components/ui/LogoLoader';
+import { showApprovalToast } from '../../lib/api';
 
 
 
@@ -56,7 +57,7 @@ export function SuppliersPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['suppliers'] });
       setOpen(false);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء المورد للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم إنشاء المورد بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء المورد')
@@ -69,7 +70,7 @@ export function SuppliersPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['suppliers'] });
       setOpen(false);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل المورد للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم تحديث المورد بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث المورد')
@@ -80,7 +81,7 @@ export function SuppliersPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['suppliers'] });
       setDeleteTarget(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب حذف المورد للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم حذف المورد بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل حذف المورد')

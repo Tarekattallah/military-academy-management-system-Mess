@@ -17,6 +17,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { useAuth } from '../../contexts/AuthContext';
 import { LogoLoader } from '../../components/ui/LogoLoader';
+import { showApprovalToast } from '../../lib/api';
 import {
   getMealDistributions,
   createMealDistribution,
@@ -112,7 +113,7 @@ export function MealAttendancePage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['meal-distributions'] });
       setOpen(false);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب التوزيع للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم البدء في تحضير وتوزيع الوجبة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل البدء في التوزيع')
@@ -124,7 +125,7 @@ export function MealAttendancePage() {
       queryClient.invalidateQueries({ queryKey: ['meal-distributions'] });
       setCompleteTarget(null);
       setViewTarget(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنهاء التوزيع للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم إنهاء التوزيع وخصم الكميات من المخزون بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنهاء التوزيع')
@@ -137,7 +138,7 @@ export function MealAttendancePage() {
       setCancelId(null);
       setCancelReason('');
       setViewTarget(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إلغاء التوزيع للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم إلغاء التوزيع بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إلغاء التوزيع')

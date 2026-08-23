@@ -25,6 +25,7 @@ import {
 import { Label } from '../../components/ui/Input';
 import { LogoLoader } from '../../components/ui/LogoLoader';
 import { useAuth } from '../../contexts/AuthContext';
+import { showApprovalToast } from '../../lib/api';
 
 const unitSchema = z.object({
   name: z.string().trim().min(1, 'الاسم مطلوب').max(50),
@@ -72,7 +73,7 @@ export function UnitsPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['units'] });
       setOpen(false);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء الوحدة للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم إنشاء الوحدة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء الوحدة')
@@ -84,7 +85,7 @@ export function UnitsPage() {
       queryClient.invalidateQueries({ queryKey: ['units'] });
       setOpen(false);
       setEditing(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل الوحدة للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم تحديث الوحدة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث الوحدة')
@@ -95,7 +96,7 @@ export function UnitsPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['units'] });
       setDeleteTarget(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب حذف الوحدة للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم حذف الوحدة بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل حذف الوحدة')

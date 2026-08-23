@@ -4,6 +4,7 @@ import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
+import { showApprovalToast } from '../../lib/api';
 import { Plus, Eye, Trash2, ArrowLeftRight, XCircle } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { AppLayout } from '../../components/layout/AppLayout';
@@ -134,9 +135,7 @@ export function ReturnsPage() {
       queryClient.invalidateQueries({ queryKey: ['returns'] });
       setOpen(false);
       reset(emptyForm);
-      if (res?.isApprovalRequest) {
-        toast.info('تم إرسال طلب الإرجاع للاعتماد بنجاح');
-      } else {
+      if (res?.isApprovalRequest) { showApprovalToast(); return; } else {
         toast.success('تم إنشاء الإرجاع بنجاح');
       }
     },
@@ -149,9 +148,7 @@ export function ReturnsPage() {
       queryClient.invalidateQueries({ queryKey: ['returns'] });
       setCancelTarget(null);
       setCancelReason('');
-      if (res?.isApprovalRequest) {
-        toast.info('تم إرسال طلب إلغاء الإرجاع للاعتماد بنجاح');
-      } else {
+      if (res?.isApprovalRequest) { showApprovalToast(); return; } else {
         toast.success('تم إلغاء الإرجاع بنجاح');
       }
     },

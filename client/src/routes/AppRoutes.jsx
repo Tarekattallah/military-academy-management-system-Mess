@@ -30,6 +30,8 @@ import { PurchaseRequestsPage } from '../pages/purchaseRequests/PurchaseRequests
 import { PurchaseRequestDetailsPage } from '../pages/purchaseRequests/PurchaseRequestDetailsPage';
 import { PurchaseOrdersPage } from '../pages/purchaseOrders/PurchaseOrdersPage';
 import { PurchaseOrderDetailsPage } from '../pages/purchaseOrders/PurchaseOrderDetailsPage';
+import { ApprovalInboxPage } from '../pages/approvalRequests/ApprovalInboxPage';
+import { MyRequestsPage } from '../pages/approvalRequests/MyRequestsPage';
 import { ProtectedRoute } from './ProtectedRoute';
 
 export function AppRoutes() {
@@ -45,6 +47,23 @@ export function AppRoutes() {
           </ProtectedRoute>
         } />
       
+      <Route
+        path="/approval-requests"
+        element={
+          <ProtectedRoute requiredPermission="approval-requests:manage">
+            <ApprovalInboxPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/my-requests"
+        element={
+          <ProtectedRoute>
+            <MyRequestsPage />
+          </ProtectedRoute>
+        }
+      />
+
       <Route
         path="/notifications"
         element={

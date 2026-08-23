@@ -57,6 +57,8 @@ const getNavCategories = (t) => [
   items: [
   { to: '/', label: t('sidebar.dashboard'), icon: LayoutDashboard },
   { to: '/notifications', label: t('sidebar.notifications'), icon: Bell },
+  { to: '/approval-requests', label: t('sidebar.approvalInbox'), icon: ClipboardCheck, permission: 'approval-requests:manage' },
+  { to: '/my-requests', label: t('sidebar.myRequests'), icon: ClipboardList, hideForSuperAdmin: true },
   { to: '/users', label: t('sidebar.users'), icon: Users, permission: 'users:view' },
   { to: '/roles', label: t('sidebar.roles'), icon: Shield, permission: 'roles:view' },
   { to: '/reports', label: t('sidebar.reports'), icon: BarChart3, permission: 'reports:view' },
@@ -150,6 +152,7 @@ export function Sidebar() {
           {NAV_CATEGORIES.map((category) => {
           const CategoryIcon = category.icon;
           const visibleItems = category.items.filter((item) => {
+            if (item.hideForSuperAdmin && user?.roles?.some(r => r.key === 'super_admin' || r.name === 'Super Administrator')) return false;
             if (!item.permission) return true;
             return hasPermission(item.permission);
           });

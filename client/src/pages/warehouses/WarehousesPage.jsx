@@ -18,6 +18,7 @@ import { AppLayout } from '../../components/layout/AppLayout';
 import { useAuth } from '../../contexts/AuthContext';
 import { getWarehouses, createWarehouse, updateWarehouse, deleteWarehouse } from '../../lib/api/entities';
 import { LogoLoader } from '../../components/ui/LogoLoader';
+import { showApprovalToast } from '../../lib/api';
 
 
 
@@ -55,7 +56,7 @@ export function WarehousesPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['warehouses'] });
       setOpen(false);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء المستودع للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم إنشاء المستودع بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء المستودع')
@@ -68,7 +69,7 @@ export function WarehousesPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['warehouses'] });
       setOpen(false);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل المستودع للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم تحديث المستودع بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث المستودع')
@@ -79,7 +80,7 @@ export function WarehousesPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['warehouses'] });
       setDeleteTarget(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب حذف المستودع للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم حذف المستودع بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل حذف المستودع')

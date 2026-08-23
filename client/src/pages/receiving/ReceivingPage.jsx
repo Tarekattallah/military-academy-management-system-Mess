@@ -19,6 +19,7 @@ import { DataTable } from '../../components/ui/DataTable';
 import { Badge } from '../../components/ui/Badge';
 import { Dialog } from '../../components/ui/Dialog';
 import { ReceivingForm } from './components/ReceivingForm';
+import { showApprovalToast } from '../../lib/api';
 
 const STATUS_VARIANTS = {
   draft: 'secondary',
@@ -48,9 +49,7 @@ export function ReceivingPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries(['receivings']);
       setOpenCreate(false);
-      if (res?.isApprovalRequest) {
-        toast.success('تم إرسال طلب الاستلام للموافقة');
-      }
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
     }
   });
 

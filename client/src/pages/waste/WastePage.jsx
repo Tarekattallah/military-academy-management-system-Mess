@@ -17,6 +17,7 @@ import { Input } from '../../components/ui/Input';
 import { SelectField } from '../../components/ui/SelectField';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { LogoLoader } from '../../components/ui/LogoLoader';
+import { showApprovalToast } from '../../lib/api';
 import {
   getWasteRecords,
   getWasteById,
@@ -111,9 +112,7 @@ export function WastePage() {
       queryClient.invalidateQueries({ queryKey: ['wastes'] });
       setOpen(false);
       reset(emptyForm);
-      if (res?.isApprovalRequest) {
-        toast.success('تم إرسال طلب الهالك للموافقة بنجاح');
-      } else {
+      if (res?.isApprovalRequest) { showApprovalToast(); return; } else {
         toast.success('تم إنشاء سجل الهالك بنجاح');
       }
     },

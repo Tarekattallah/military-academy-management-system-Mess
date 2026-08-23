@@ -1,3 +1,4 @@
+import { showApprovalToast } from '../../lib/api';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../../components/ui/Button';
@@ -94,7 +95,7 @@ export function ProductsPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['products'] });
       setOpen(false);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء المنتج للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم إنشاء المنتج بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء المنتج')
@@ -106,7 +107,7 @@ export function ProductsPage() {
       queryClient.invalidateQueries({ queryKey: ['products'] });
       setOpen(false);
       setEditing(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل المنتج للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم تحديث المنتج بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث المنتج')
@@ -117,7 +118,7 @@ export function ProductsPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['products'] });
       setDeleteTarget(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب حذف المنتج للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم حذف المنتج بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل حذف المنتج')

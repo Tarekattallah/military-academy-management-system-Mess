@@ -17,6 +17,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { useAuth } from '../../contexts/AuthContext';
 import { LogoLoader } from '../../components/ui/LogoLoader';
+import { showApprovalToast } from '../../lib/api';
 import {
   getMenus,
   createMenu,
@@ -95,7 +96,7 @@ export function MenusPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['menus'] });
       setOpen(false);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء قائمة الطعام للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم إنشاء قائمة الطعام بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء قائمة الطعام')
@@ -107,7 +108,7 @@ export function MenusPage() {
       queryClient.invalidateQueries({ queryKey: ['menus'] });
       setOpen(false);
       setEditing(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل قائمة الطعام للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم تحديث قائمة الطعام بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث قائمة الطعام')
@@ -118,7 +119,7 @@ export function MenusPage() {
     updateMenuStatus(id, { status }),
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['menus'] });
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تغيير حالة قائمة الطعام للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم تحديث حالة قائمة الطعام بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث حالة قائمة الطعام')

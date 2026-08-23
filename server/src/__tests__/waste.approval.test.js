@@ -344,7 +344,7 @@ describe('Waste Create - Global Approval Integration', () => {
     });
 
     it('Super Admin direct cancel -> success', async () => {
-      await request(app)
+      const res = await request(app)
         .post(`/api/v1/wastes/${existingWaste._id}/cancel`)
         .set('Cookie', adminToken)
         .set('Authorization', `Bearer ${adminToken}`)
@@ -359,7 +359,7 @@ describe('Waste Create - Global Approval Integration', () => {
     });
 
     it('Authorized non-admin cancel -> 202', async () => {
-      await request(app)
+      const res = await request(app)
         .post(`/api/v1/wastes/${existingWaste._id}/cancel`)
         .set('Cookie', storeKeeperToken)
         .set('Authorization', `Bearer ${storeKeeperToken}`)
@@ -434,7 +434,7 @@ describe('Waste Create - Global Approval Integration', () => {
     });
 
     it('Unauthorized user cancel -> 403', async () => {
-      await request(app)
+      const res = await request(app)
         .post(`/api/v1/wastes/${existingWaste._id}/cancel`)
         .set('Cookie', messOfficerToken)
         .set('Authorization', `Bearer ${messOfficerToken}`)

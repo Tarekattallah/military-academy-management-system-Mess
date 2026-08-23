@@ -34,6 +34,8 @@ const resources = {
         reports: 'التقارير',
         settings: 'الإعدادات',
         auditLog: 'سجل النشاطات',
+        approvalInbox: 'طلبات الموافقة',
+        myRequests: 'طلباتي',
         systemName: 'MessOps',
         systemDesc: 'نظام عمليات المطاعم العسكرية'
       },

@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { toast } from 'sonner';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api/v1',
@@ -18,5 +19,18 @@ api.interceptors.response.use((response) => {
   }
   return response;
 });
+
+export const showApprovalToast = () => {
+  toast.success('تم إرسال الطلب للموافقة بنجاح', {
+    description: 'الطلب الآن قيد انتظار موافقة المسؤول.',
+    action: {
+      label: 'عرض طلباتي',
+      onClick: () => {
+        window.location.href = '/my-requests';
+      }
+    },
+    duration: 5000,
+  });
+};
 
 export default api;

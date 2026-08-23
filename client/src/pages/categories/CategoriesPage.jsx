@@ -25,6 +25,7 @@ import {
 
 import { Label } from '../../components/ui/Input';
 import { LogoLoader } from '../../components/ui/LogoLoader';
+import { showApprovalToast } from '../../lib/api';
 
 const categorySchema = z.object({
   name: z.string().trim().min(1, 'الاسم مطلوب').max(100),
@@ -58,7 +59,7 @@ export function CategoriesPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
       setOpen(false);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب إنشاء التصنيف للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم إنشاء التصنيف بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل إنشاء التصنيف')
@@ -70,7 +71,7 @@ export function CategoriesPage() {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
       setOpen(false);
       setEditing(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب تعديل التصنيف للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم تحديث التصنيف بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل تحديث التصنيف')
@@ -81,7 +82,7 @@ export function CategoriesPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
       setDeleteTarget(null);
-      if (res?.isApprovalRequest) toast.success('تم إرسال طلب حذف التصنيف للموافقة');
+      if (res?.isApprovalRequest) { showApprovalToast(); return; }
       else toast.success('تم حذف التصنيف بنجاح');
     },
     onError: (err) => toast.error(err.message || 'فشل حذف التصنيف')
