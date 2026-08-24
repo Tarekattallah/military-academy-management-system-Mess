@@ -6,13 +6,17 @@ import {
   AlertTriangle,
   AlertCircle,
   Info,
+  CheckCircle2,
   CheckCheck,
   Trash2,
   ExternalLink,
   Filter,
   Package,
   Layers,
-  UtensilsCrossed } from
+  UtensilsCrossed,
+  ClipboardCheck,
+  ShoppingCart,
+  Activity } from
 'lucide-react';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
@@ -25,25 +29,31 @@ import { useNotificationStore } from '../../lib/useNotificationStore';
 const TYPE_ICON = {
   error: AlertCircle,
   warning: AlertTriangle,
-  info: Info
+  info: Info,
+  success: CheckCircle2
 };
 
 const TYPE_COLOR = {
   error: 'text-destructive',
   warning: 'text-warning',
-  info: 'text-primary'
+  info: 'text-primary',
+  success: 'text-success'
 };
 
 const TYPE_BG = {
   error: 'bg-destructive/10 border-destructive/20',
   warning: 'bg-warning/10 border-warning/20',
-  info: 'bg-primary/10 border-primary/20'
+  info: 'bg-primary/10 border-primary/20',
+  success: 'bg-success/10 border-success/20'
 };
 
 const CATEGORY_LABEL = {
-  inventory: { label: 'الدفعات والمخزون', icon: Layers },
-  stock: { label: 'حدود المخزون', icon: Package },
-  meals: { label: 'الوجبات والطلبات', icon: UtensilsCrossed }
+  approvals: { label: 'طلبات الموافقة', icon: ClipboardCheck },
+  inventory: { label: 'المخزون', icon: Layers },
+  stock: { label: 'المخزون والتنبيهات', icon: Package },
+  meals: { label: 'الإعاشة', icon: UtensilsCrossed },
+  purchases: { label: 'المشتريات', icon: ShoppingCart },
+  operations: { label: 'العمليات التشغيلية', icon: Activity }
 };
 
 export function NotificationsPage() {
@@ -138,9 +148,12 @@ export function NotificationsPage() {
                   className="h-9 rounded-md border border-input bg-card px-3 text-sm">
                   
                   <option value="all">جميع التصنيفات</option>
-                  <option value="inventory">الدفعات والمخزون</option>
-                  <option value="stock">حدود المخزون</option>
-                  <option value="meals">الوجبات والطلبات</option>
+                  <option value="approvals">طلبات الموافقة</option>
+                  <option value="inventory">المخزون</option>
+                  <option value="stock">المخزون والتنبيهات</option>
+                  <option value="meals">الإعاشة</option>
+                  <option value="purchases">المشتريات</option>
+                  <option value="operations">العمليات التشغيلية</option>
                 </select>
               </div>
 

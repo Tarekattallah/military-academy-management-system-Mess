@@ -291,14 +291,15 @@ export function AppRoutes() {
         } />
       
 
-      {/* ── Settings (admin only) ── */}
+      {/* ── Settings & Permissions Guide ── */}
       <Route
         path="/settings"
         element={
-        <ProtectedRoute requiredPermission="settings:view">
+          <ProtectedRoute>
             <SettingsPage />
           </ProtectedRoute>
-        } />
+        }
+      />
       
 
       {/* ── Audit Log (admin only) ── */}

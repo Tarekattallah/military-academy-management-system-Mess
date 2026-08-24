@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
@@ -19,8 +20,8 @@ import {
   getDashboardWarehouses,
   getDashboardCost,
   getWarehouses,
-  getClosings } from
-'../../lib/api/entities';
+  getClosings
+} from '../../lib/api/entities';
 import { useNavigate } from 'react-router-dom';
 import {
   Boxes,
@@ -45,19 +46,22 @@ import {
   PieChart,
   TrendingUp,
   Activity,
-  Store } from
-'lucide-react';
+  Store,
+  LayoutDashboard
+} from 'lucide-react';
+import {
+  DonutPieChart,
+  VerticalBarChart,
+  HorizontalBarList,
+  ComparisonGaugeCard,
+  WarehouseStatsChart
+} from '../../components/charts/DashboardCharts';
 
 function KpiCard({
   icon: Icon,
   label,
   value,
   tone = 'default'
-
-
-
-
-
 }) {
   const iconBgMap = {
     default: 'bg-accent text-accent-foreground',
@@ -88,8 +92,8 @@ function KpiCard({
           {typeof value === 'number' ? value.toLocaleString('ar-EG') : value}
         </p>
       </CardContent>
-    </Card>);
-
+    </Card>
+  );
 }
 
 function SectionCard({
@@ -116,8 +120,8 @@ function LoadingSkeleton() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, i) =>
-        <Card key={i}>
+        {Array.from({ length: 4 }).map((_, i) => (
+          <Card key={i}>
             <CardHeader>
               <Skeleton className="h-5 w-32" />
             </CardHeader>
@@ -125,17 +129,18 @@ function LoadingSkeleton() {
               <Skeleton className="h-8 w-20" />
             </CardContent>
           </Card>
-        )}
+        ))}
       </div>
-    </div>);
+    </div>
+  );
 }
 
 function ErrorCard({ message }) {
   return (
     <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-8 text-center">
       <p className="text-destructive">{message}</p>
-    </div>);
-
+    </div>
+  );
 }
 
 // ── Daily Closing Status Card ──────────────────────────────────────────
@@ -285,8 +290,8 @@ function SummarySection() {
       <KpiCard icon={BookOpen} label="قوائم الطعام" value={data.totalMenus} />
       <KpiCard icon={CalendarCheck} label="الحجوزات" value={data.totalReservations} />
       <KpiCard icon={UtensilsCrossed} label="التوزيعات" value={data.totalMealDistributions} />
-    </div>);
-
+    </div>
+  );
 }
 
 // ── Inventory Section ────────────────────────────────────────────────
@@ -307,8 +312,8 @@ function InventorySection() {
       <KpiCard icon={Boxes} label="نفد من المخزون" value={data.outOfStockCount} tone="destructive" />
       <KpiCard icon={Trash2} label="منتهي الصلاحية" value={data.expiredBatchCount} tone="destructive" />
       <KpiCard icon={Clock} label="ينتهي قريباً" value={data.nearExpiryBatchCount} tone="warning" />
-    </div>);
-
+    </div>
+  );
 }
 
 // ── Today's Operations Section ───────────────────────────────────────
@@ -328,9 +333,9 @@ function TodaySection() {
     return (
       <EmptyState
         title="لا توجد عمليات اليوم"
-        description="لم يتم تسجيل أي عمليات حتى الآن" />);
-
-
+        description="لم يتم تسجيل أي عمليات حتى الآن"
+      />
+    );
   }
 
   return (
@@ -340,8 +345,8 @@ function TodaySection() {
       <KpiCard icon={Undo2} label="مرتجعات" value={data.returnsToday || 0} />
       <KpiCard icon={Trash2} label="هالك" value={data.wasteRecordsToday} tone="destructive" />
       <KpiCard icon={UtensilsCrossed} label="توزيعات" value={data.mealDistributionsToday} tone="success" />
-    </div>);
-
+    </div>
+  );
 }
 
 // ── Meals Overview Section (Mess Officer Specific) ───────────────────
@@ -430,46 +435,46 @@ function ConsumptionSection() {
         <KpiCard icon={BadgeDollarSign} label="استهلاك الشهر (تكلفة)" value={`${month.totalCost.toLocaleString('ar-EG')} ر.س`} tone="warning" />
       </div>
 
-      {data.topConsumedProducts.length > 0 &&
-      <div className="space-y-2">
+      {data.topConsumedProducts.length > 0 && (
+        <div className="space-y-2">
           <h4 className="text-sm font-semibold text-muted-foreground">أكثر المنتجات استهلاكاً</h4>
           <DataTable
-          columns={[
-          { accessorKey: 'productName', header: 'المنتج' },
-          { accessorKey: 'productSku', header: 'SKU' },
-          { accessorKey: 'totalConsumed', header: 'الكمية المستهلكة' },
-          {
-            accessorKey: 'totalCost',
-            header: 'التكلفة',
-            cell: ({ row }) =>
-            `${row.original.totalCost.toLocaleString('ar-EG')} ر.س`
-          }]
-          }
-          data={data.topConsumedProducts}
-          searchKey="productName"
-          searchPlaceholder="بحث..." />
-        
+            columns={[
+              { accessorKey: 'productName', header: 'المنتج' },
+              { accessorKey: 'productSku', header: 'SKU' },
+              { accessorKey: 'totalConsumed', header: 'الكمية المستهلكة' },
+              {
+                accessorKey: 'totalCost',
+                header: 'التكلفة',
+                cell: ({ row }) =>
+                  `${row.original.totalCost.toLocaleString('ar-EG')} ر.س`
+              }
+            ]}
+            data={data.topConsumedProducts}
+            searchKey="productName"
+            searchPlaceholder="بحث..."
+          />
         </div>
-      }
+      )}
 
-      {data.topRecipes.length > 0 &&
-      <div className="space-y-2">
+      {data.topRecipes.length > 0 && (
+        <div className="space-y-2">
           <h4 className="text-sm font-semibold text-muted-foreground">أكثر الوصفات توزيعاً</h4>
           <DataTable
-          columns={[
-          { accessorKey: 'recipeName', header: 'الوصفة' },
-          { accessorKey: 'recipeNumber', header: 'رقم الوصفة' },
-          { accessorKey: 'totalDistributed', header: 'مرات التوزيع' },
-          { accessorKey: 'totalIngredientsUsed', header: 'المكونات المستخدمة' }]
-          }
-          data={data.topRecipes}
-          searchKey="recipeName"
-          searchPlaceholder="بحث..." />
-        
+            columns={[
+              { accessorKey: 'recipeName', header: 'الوصفة' },
+              { accessorKey: 'recipeNumber', header: 'رقم الوصفة' },
+              { accessorKey: 'totalDistributed', header: 'مرات التوزيع' },
+              { accessorKey: 'totalIngredientsUsed', header: 'المكونات المستخدمة' }
+            ]}
+            data={data.topRecipes}
+            searchKey="recipeName"
+            searchPlaceholder="بحث..."
+          />
         </div>
-      }
-    </div>);
-
+      )}
+    </div>
+  );
 }
 
 // ── Waste Section ────────────────────────────────────────────────────
@@ -490,22 +495,22 @@ function WasteSection() {
         <KpiCard icon={Trash2} label="هالك الشهر" value={data.totalWasteThisMonth} tone="warning" />
       </div>
 
-      {data.topWastedProducts.length > 0 &&
-      <div className="space-y-2">
+      {data.topWastedProducts.length > 0 && (
+        <div className="space-y-2">
           <h4 className="text-sm font-semibold text-muted-foreground">أكثر المنتجات هالكاً</h4>
           <DataTable
-          columns={[
-          { accessorKey: 'productName', header: 'المنتج' },
-          { accessorKey: 'totalQuantity', header: 'الكمية' }]
-          }
-          data={data.topWastedProducts}
-          searchKey="productName"
-          searchPlaceholder="بحث..." />
-        
+            columns={[
+              { accessorKey: 'productName', header: 'المنتج' },
+              { accessorKey: 'totalQuantity', header: 'الكمية' }
+            ]}
+            data={data.topWastedProducts}
+            searchKey="productName"
+            searchPlaceholder="بحث..."
+          />
         </div>
-      }
-    </div>);
-
+      )}
+    </div>
+  );
 }
 
 // ── Reservation Section ──────────────────────────────────────────────
@@ -525,9 +530,9 @@ function ReservationSection() {
     return (
       <EmptyState
         title="لا توجد حجوزات"
-        description="لم يتم تسجيل أي حجوزات بعد" />);
-
-
+        description="لم يتم تسجيل أي حجوزات بعد"
+      />
+    );
   }
 
   return (
@@ -537,8 +542,8 @@ function ReservationSection() {
       <KpiCard icon={ClipboardCheck} label="مستهلك" value={data.consumed} tone="success" />
       <KpiCard icon={Undo2} label="ملغي" value={data.cancelled} tone="destructive" />
       <KpiCard icon={Undo2} label="محرر" value={data.released} tone="warning" />
-    </div>);
-
+    </div>
+  );
 }
 
 // ── Distribution Section ─────────────────────────────────────────────
@@ -558,9 +563,9 @@ function DistributionSection() {
     return (
       <EmptyState
         title="لا توجد توزيعات"
-        description="لم يتم تسجيل أي توزيعات بعد" />);
-
-
+        description="لم يتم تسجيل أي توزيعات بعد"
+      />
+    );
   }
 
   return (
@@ -569,8 +574,8 @@ function DistributionSection() {
       <KpiCard icon={ArrowDownUp} label="قيد التنفيذ" value={data.inProgress} tone="warning" />
       <KpiCard icon={PackageCheck} label="مكتمل" value={data.completed} tone="success" />
       <KpiCard icon={Undo2} label="ملغي" value={data.cancelled} tone="destructive" />
-    </div>);
-
+    </div>
+  );
 }
 
 // ── Warehouse Section ────────────────────────────────────────────────
@@ -587,44 +592,297 @@ function WarehouseSection() {
     return (
       <EmptyState
         title="لا توجد مستودعات"
-        description="لم يتم إضافة أي مستودعات بعد" />);
-
-
+        description="لم يتم إضافة أي مستودعات بعد"
+      />
+    );
   }
 
   return (
     <DataTable
       columns={[
-      { accessorKey: 'name', header: 'المستودع' },
-      { accessorKey: 'totalProducts', header: 'عدد المنتجات' },
-      { accessorKey: 'totalQuantity', header: 'الكمية الإجمالية' },
-      {
-        accessorKey: 'totalValue',
-        header: 'القيمة',
-        cell: ({ row }) =>
-        `${row.original.totalValue.toLocaleString('ar-EG')} ر.س`
-      },
-      {
-        accessorKey: 'lowStockItems',
-        header: 'منخفض المخزون',
-        cell: ({ row }) =>
-        <Badge variant={row.original.lowStockItems > 0 ? 'destructive' : 'success'}>
+        { accessorKey: 'name', header: 'المستودع' },
+        { accessorKey: 'totalProducts', header: 'عدد المنتجات' },
+        { accessorKey: 'totalQuantity', header: 'الكمية الإجمالية' },
+        {
+          accessorKey: 'totalValue',
+          header: 'القيمة',
+          cell: ({ row }) =>
+            `${row.original.totalValue.toLocaleString('ar-EG')} ر.س`
+        },
+        {
+          accessorKey: 'lowStockItems',
+          header: 'منخفض المخزون',
+          cell: ({ row }) => (
+            <Badge variant={row.original.lowStockItems > 0 ? 'destructive' : 'success'}>
               {row.original.lowStockItems}
             </Badge>
-
-      }]
-      }
+          )
+        }
+      ]}
       data={data}
       searchKey="name"
-      searchPlaceholder="بحث عن مستودع..." />);
-
-
+      searchPlaceholder="بحث عن مستودع..."
+    />
+  );
 }
 
-// ── Role-based dashboards ────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════════════════
+// ── CHARTS VIEW IMPLEMENTATION (REUSING EXACT SAME QUERIES & RBAC) ───
+// ══════════════════════════════════════════════════════════════════════
 
-function SuperAdminDashboard() {
+function InventoryBatchesChart() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['dashboard', 'inventory'],
+    queryFn: getDashboardInventory
+  });
+
+  if (isLoading) return <LoadingSkeleton />;
+  if (error || !data) return <ErrorCard message="فشل تحميل بيانات المخزون للرسم البياني" />;
+
+  const activeCount = Math.max(
+    data.totalBatchCount - (data.outOfStockCount + data.expiredBatchCount + data.lowStockCount),
+    0
+  );
+
+  const chartData = [
+    { label: 'دفعات نشطة وجيدة', value: activeCount, color: '#10b981' },
+    { label: 'مخزون منخفض', value: data.lowStockCount, color: '#f59e0b' },
+    { label: 'ينتهي قريباً', value: data.nearExpiryBatchCount, color: '#eab308' },
+    { label: 'نفد من المخزون', value: data.outOfStockCount, color: '#ef4444' },
+    { label: 'منتهي الصلاحية', value: data.expiredBatchCount, color: '#dc2626' }
+  ];
+
+  return (
+    <DonutPieChart
+      title="حالة دفعات المخزون (Inventory Batches)"
+      subtitle="توزيع الدفعات المخزنية حسب حالة الصلاحية والتوافر"
+      icon={Layers}
+      data={chartData}
+      centerValue={data.totalBatchCount}
+      centerLabel="إجمالي الدفعات"
+    />
+  );
+}
+
+function TodayOperationsChart() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['dashboard', 'today'],
+    queryFn: getDashboardToday
+  });
+
+  if (isLoading) return <LoadingSkeleton />;
+  if (error || !data) return <ErrorCard message="فشل تحميل عمليات اليوم للرسم البياني" />;
+
+  const chartData = [
+    { label: 'استلام وتوريد', value: data.receivingsToday, color: '#10b981' },
+    { label: 'تحويلات مخزنية', value: data.transfersToday, color: '#6366f1' },
+    { label: 'مرتجعات', value: data.returnsToday || 0, color: '#06b6d4' },
+    { label: 'هالك وتالف', value: data.wasteRecordsToday, color: '#f43f5e' },
+    { label: 'توزيع وجبات', value: data.mealDistributionsToday, color: '#8b5cf6' }
+  ];
+
+  return (
+    <VerticalBarChart
+      title="نشاط حركات اليوم (Today Operations)"
+      subtitle="مقارنة حجم العمليات والمستندات المسجلة اليوم"
+      icon={PackagePlus}
+      data={chartData}
+    />
+  );
+}
+
+function TopConsumedProductsChart() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['dashboard', 'consumption'],
+    queryFn: getDashboardConsumption
+  });
+
+  if (isLoading) return <LoadingSkeleton />;
+  if (error || !data) return <ErrorCard message="فشل تحميل إحصائيات الاستهلاك" />;
+
+  const chartData = (data.topConsumedProducts || []).slice(0, 5).map((p) => ({
+    label: p.productName,
+    subLabel: p.productSku,
+    value: p.totalConsumed,
+    totalCost: p.totalCost,
+    color: '#10b981'
+  }));
+
+  return (
+    <HorizontalBarList
+      title="أعلى المنتجات استهلاكاً"
+      subtitle="المنتجات الأكثر صرفاً مع التكلفة الإجمالية"
+      icon={ShoppingCart}
+      data={chartData}
+      valueSuffix="وحدة"
+    />
+  );
+}
+
+function TopWastedProductsChart() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['dashboard', 'waste'],
+    queryFn: getDashboardWaste
+  });
+
+  if (isLoading) return <LoadingSkeleton />;
+  if (error || !data) return <ErrorCard message="فشل تحميل إحصائيات الهالك" />;
+
+  const chartData = (data.topWastedProducts || []).slice(0, 5).map((p) => ({
+    label: p.productName,
+    value: p.totalQuantity,
+    color: '#f43f5e'
+  }));
+
+  return (
+    <HorizontalBarList
+      title="أعلى المنتجات هالكاً"
+      subtitle="المنتجات ذات أعلى كميات تلف مسجلة"
+      icon={Trash2}
+      data={chartData}
+      valueSuffix="وحدة"
+    />
+  );
+}
+
+function ReservationsStatusChart() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['dashboard', 'reservations'],
+    queryFn: getDashboardReservations
+  });
+
+  if (isLoading) return <LoadingSkeleton />;
+  if (error || !data) return <ErrorCard message="فشل تحميل إحصائيات الحجوزات" />;
+
+  const chartData = [
+    { label: 'محجوز (Reserved)', value: data.reserved, color: '#10b981' },
+    { label: 'مستهلك (Consumed)', value: data.consumed, color: '#6366f1' },
+    { label: 'مسودة (Draft)', value: data.draft, color: '#94a3b8' },
+    { label: 'محرر (Released)', value: data.released, color: '#f59e0b' },
+    { label: 'ملغي (Cancelled)', value: data.cancelled, color: '#ef4444' }
+  ];
+
+  return (
+    <DonutPieChart
+      title="توزيع حالات الحجوزات"
+      subtitle="نسب ومجاميع حالات حجز المخزون"
+      icon={CalendarCheck}
+      data={chartData}
+      centerLabel="إجمالي الحجوزات"
+    />
+  );
+}
+
+function DistributionsStatusChart() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['dashboard', 'distributions'],
+    queryFn: getDashboardDistributions
+  });
+
+  if (isLoading) return <LoadingSkeleton />;
+  if (error || !data) return <ErrorCard message="فشل تحميل إحصائيات التوزيعات" />;
+
+  const chartData = [
+    { label: 'مكتمل (Completed)', value: data.completed, color: '#10b981' },
+    { label: 'قيد التنفيذ (In Progress)', value: data.inProgress, color: '#f59e0b' },
+    { label: 'مسودة (Draft)', value: data.draft, color: '#94a3b8' },
+    { label: 'ملغي (Cancelled)', value: data.cancelled, color: '#ef4444' }
+  ];
+
+  return (
+    <DonutPieChart
+      title="توزيع حالات توزيع الوجبات"
+      subtitle="نسب الإنجاز لحركات توزيع وإعاشة الوجبات"
+      icon={UtensilsCrossed}
+      data={chartData}
+      centerLabel="إجمالي التوزيعات"
+    />
+  );
+}
+
+function MealsOverviewChart() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['dashboard', 'today'],
+    queryFn: getDashboardToday
+  });
+
+  if (isLoading) return <LoadingSkeleton />;
+  if (error || !data) return <ErrorCard message="فشل تحميل مؤشرات الوجبات" />;
+
+  const planned = data.plannedMealsToday || 0;
+  const distributed = data.distributedMealsToday || 0;
+  const executionRate = planned > 0 ? Math.round((distributed / planned) * 100) : 0;
+  const diff = distributed - planned;
+  
+  const diffTone = diff === 0 ? 'success' : (Math.abs(diff) > (planned * 0.1) ? 'destructive' : 'warning');
+  const diffLabel = diff === 0 ? 'مطابق تماماً' : (diff > 0 ? `زيادة بمقدار ${diff}` : `نقص بمقدار ${Math.abs(diff)}`);
+
+  return (
+    <ComparisonGaugeCard
+      title="تحليل الوجبات: المخطط مقابل الفعلي"
+      subtitle="مؤشر دقة التخطيط بناءً على طلبات الإعاشة مقابل الصرف الفعلي اليوم"
+      icon={Activity}
+      planned={planned}
+      actual={distributed}
+      rate={executionRate}
+      diffLabel={diffLabel}
+      diffTone={diffTone}
+      plannedLabel="الوجبات المخططة"
+      actualLabel="الوجبات الموزعة فعلياً"
+    />
+  );
+}
+
+function WarehousesComparisonChart() {
+  const { data: warehouses = [], isLoading, error } = useQuery({
+    queryKey: ['dashboard', 'warehouses'],
+    queryFn: getDashboardWarehouses
+  });
+
+  if (isLoading) return <LoadingSkeleton />;
+  if (error) return <ErrorCard message="فشل تحميل مقارنة المستودعات" />;
+
+  return <WarehouseStatsChart warehouses={warehouses} />;
+}
+
+// ── Role-based dashboards (Normal & Charts) ──────────────────────────
+
+function SuperAdminDashboard({ viewMode }) {
   const { t } = useTranslation();
+
+  if (viewMode === 'charts') {
+    return (
+      <div className="space-y-6">
+        <DailyClosingStatusCard />
+        <SectionCard title={t('dashboard.smartAnalysis')} icon={Activity}>
+          <AnalysisSection />
+        </SectionCard>
+
+        {/* Charts Grid: Inventory Health & Today Operations */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <InventoryBatchesChart />
+          <TodayOperationsChart />
+        </div>
+
+        {/* Charts Grid: Top Consumed & Top Wasted */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <TopConsumedProductsChart />
+          <TopWastedProductsChart />
+        </div>
+
+        {/* Charts Grid: Reservations & Distributions */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <ReservationsStatusChart />
+          <DistributionsStatusChart />
+        </div>
+
+        {/* Warehouse Capacity & Stock Value Chart */}
+        <WarehousesComparisonChart />
+      </div>
+    );
+  }
+
+  // Default Normal Summary View
   return (
     <div className="space-y-6">
       <DailyClosingStatusCard />
@@ -663,7 +921,25 @@ function SuperAdminDashboard() {
   );
 }
 
-function WarehouseManagerDashboard() {
+function WarehouseManagerDashboard({ viewMode }) {
+  if (viewMode === 'charts') {
+    return (
+      <div className="space-y-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <InventoryBatchesChart />
+          <TodayOperationsChart />
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <TopConsumedProductsChart />
+          <TopWastedProductsChart />
+        </div>
+
+        <WarehousesComparisonChart />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <SectionCard title="نظرة عامة على المخزون" icon={Layers}>
@@ -687,7 +963,20 @@ function WarehouseManagerDashboard() {
   );
 }
 
-function StoreKeeperDashboard() {
+function StoreKeeperDashboard({ viewMode }) {
+  if (viewMode === 'charts') {
+    return (
+      <div className="space-y-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <TodayOperationsChart />
+          <InventoryBatchesChart />
+        </div>
+
+        <TopWastedProductsChart />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <SectionCard title="عمليات اليوم" icon={PackagePlus}>
@@ -703,7 +992,31 @@ function StoreKeeperDashboard() {
   );
 }
 
-function MessOfficerDashboard() {
+function MessOfficerDashboard({ viewMode }) {
+  if (viewMode === 'charts') {
+    return (
+      <div className="space-y-6">
+        <DailyClosingStatusCard />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <MealsOverviewChart />
+          <TodayOperationsChart />
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <TopConsumedProductsChart />
+          <TopWastedProductsChart />
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <ReservationsStatusChart />
+          <DistributionsStatusChart />
+        </div>
+
+        <InventoryBatchesChart />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <DailyClosingStatusCard />
@@ -742,29 +1055,54 @@ function MessOfficerDashboard() {
 export function DashboardPage() {
   const { user } = useAuth();
   const { t } = useTranslation();
+  const [viewMode, setViewMode] = useState('summary'); // 'summary' | 'charts'
 
   const role = user?.roles?.[0] || '';
 
   const DashboardComponent =
-  role === 'Super Administrator' ?
-  SuperAdminDashboard :
-  role === 'Warehouse Manager' ?
-  WarehouseManagerDashboard :
-  role === 'Store Keeper' ?
-  StoreKeeperDashboard :
-  role === 'Mess Officer' ?
-  MessOfficerDashboard :
-  SuperAdminDashboard;
+    role === 'Super Administrator'
+      ? SuperAdminDashboard
+      : role === 'Warehouse Manager'
+      ? WarehouseManagerDashboard
+      : role === 'Store Keeper'
+      ? StoreKeeperDashboard
+      : role === 'Mess Officer'
+      ? MessOfficerDashboard
+      : SuperAdminDashboard;
 
   return (
     <AppLayout title={t('dashboard.title')}>
-      <div className="mb-6">
-        <p className="text-sm text-muted-foreground">
-          {t('dashboard.welcome')} <span className="font-medium text-foreground">{user?.displayName}</span>.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <p className="text-sm text-muted-foreground">
+            {t('dashboard.welcome')} <span className="font-medium text-foreground">{user?.displayName}</span>.
+          </p>
+        </div>
+
+        {/* View Mode Toggle Button */}
+        <div className="flex items-center gap-2">
+          <Button
+            variant={viewMode === 'charts' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => setViewMode(viewMode === 'charts' ? 'summary' : 'charts')}
+            className="flex items-center gap-2 font-medium"
+          >
+            {viewMode === 'charts' ? (
+              <>
+                <LayoutDashboard className="size-4" />
+                <span>العودة للملخص</span>
+              </>
+            ) : (
+              <>
+                <BarChart3 className="size-4" />
+                <span>عرض بياني</span>
+              </>
+            )}
+          </Button>
+        </div>
       </div>
 
-      <DashboardComponent />
-    </AppLayout>);
-
+      <DashboardComponent viewMode={viewMode} />
+    </AppLayout>
+  );
 }

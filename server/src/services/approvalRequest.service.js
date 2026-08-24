@@ -2,12 +2,19 @@ const approvalRequestRepository = require('../repositories/approvalRequest.repos
 const approvalRegistry = require('../utils/approvalRegistry');
 const AppError = require('../utils/AppError');
 
+function safeBroadcast(event, data = {}) {
+  try {
+    const websocket = require('../utils/websocket');
+    websocket.broadcast(event, data);
+  } catch (e) {
+    console.warn('[websocket] Safe broadcast failed:', e.message);
+  }
+}
+
 const approvalRequestService = {
   async list(filter = {}) {
     return approvalRequestRepository.findAll(filter);
   },
-
-
 
   async getById(id) {
     const req = await approvalRequestRepository.findById(id);
@@ -21,13 +28,16 @@ const approvalRequestService = {
       throw new AppError('Unknown request type for approval', 400);
     }
 
-    return approvalRequestRepository.create({
+    const created = await approvalRequestRepository.create({
       requestType,
       module,
       requestedBy,
       payload,
       status: 'PENDING',
     });
+
+    safeBroadcast('notifications_update', { type: 'approval', action: 'create' });
+    return created;
   },
 
   async approve(publicId, user) {
@@ -48,6 +58,7 @@ const approvalRequestService = {
       req.status = 'FAILED';
       req.executionResult = 'Handler not found in registry';
       await req.save({ validateModifiedOnly: true });
+      safeBroadcast('notifications_update', { type: 'approval', action: 'failed' });
       throw new AppError('Handler not found', 500);
     }
 
@@ -64,10 +75,12 @@ const approvalRequestService = {
       // If it's an AppError, we throw it so the controller returns the correct status code (e.g. 403 or 400)
       req.executionResult = error.message || 'Execution failed';
       await req.save({ validateModifiedOnly: true });
+      safeBroadcast('notifications_update', { type: 'approval', action: 'failed' });
       throw error;
     }
 
     await req.save({ validateModifiedOnly: true });
+    safeBroadcast('notifications_update', { type: 'approval', action: 'approve' });
     return req;
   },
 
@@ -87,6 +100,7 @@ const approvalRequestService = {
     req.rejectionReason = reason;
 
     await req.save({ validateModifiedOnly: true });
+    safeBroadcast('notifications_update', { type: 'approval', action: 'reject' });
     return req;
   },
 
@@ -104,6 +118,7 @@ const approvalRequestService = {
 
     req.status = 'CANCELLED';
     await req.save({ validateModifiedOnly: true });
+    safeBroadcast('notifications_update', { type: 'approval', action: 'cancel' });
     return req;
   },
 };

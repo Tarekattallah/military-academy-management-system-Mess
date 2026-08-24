@@ -4,7 +4,11 @@ const AppError = require('../utils/AppError');
 
 // Helper to check if user is super admin
 const isSuperAdmin = (user) => {
-  return user.roles && user.roles.some((role) => role.key === 'super_admin' || role.name === 'Super Administrator');
+  if (!user || !user.roles) return false;
+  return user.roles.some((role) => {
+    if (typeof role === 'string') return role === 'Super Administrator' || role === 'super_admin';
+    return role.key === 'super_admin' || role.name === 'Super Administrator';
+  });
 };
 
 const approvalRequestController = {

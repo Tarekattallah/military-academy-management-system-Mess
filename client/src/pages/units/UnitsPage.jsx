@@ -57,11 +57,15 @@ const categoryOptions = [
 
 export function UnitsPage() {
   const queryClient = useQueryClient();
-  const { user } = useAuth();
+  const { user, hasPermission } = useAuth();
   const isSuperAdmin = user?.roles?.some(r => r.key === 'super_admin' || r.name === 'Super Administrator');
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
+
+  const canCreate = hasPermission('units:create');
+  const canUpdate = hasPermission('units:update');
+  const canDelete = hasPermission('units:delete');
 
   const { data: units = [], isLoading, error } = useQuery({
     queryKey: ['units'],
@@ -178,15 +182,20 @@ export function UnitsPage() {
   {
     id: 'actions',
     header: 'إجراءات',
-    cell: ({ row }) =>
-    <div className="flex items-center gap-1">
+    cell: ({ row }) => (canUpdate || canDelete) ? (
+      <div className="flex items-center gap-1">
+        {canUpdate && (
           <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(row.original)} title="تعديل">
             <Pencil className="size-4" />
           </Button>
+        )}
+        {canDelete && (
           <Button variant="ghost" size="icon" onClick={() => setDeleteTarget(row.original)} title="حذف">
             <Trash2 className="size-4 text-destructive" />
           </Button>
-        </div>
+        )}
+      </div>
+    ) : null
 
   }];
 
@@ -196,10 +205,12 @@ export function UnitsPage() {
       <Card>
         <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <CardTitle>قائمة الوحدات</CardTitle>
-          <Button onClick={handleOpenCreate} className="w-full sm:w-auto justify-center">
-            <Plus className="size-4" />
-            إضافة وحدة
-          </Button>
+          {canCreate && (
+            <Button onClick={handleOpenCreate} className="w-full sm:w-auto justify-center">
+              <Plus className="size-4" />
+              إضافة وحدة
+            </Button>
+          )}
         </CardHeader>
         <CardContent>
           {isLoading ?

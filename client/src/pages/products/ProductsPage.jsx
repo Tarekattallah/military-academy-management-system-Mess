@@ -64,11 +64,15 @@ const emptyForm = {
 
 export function ProductsPage() {
   const queryClient = useQueryClient();
-  const { user } = useAuth();
+  const { user, hasPermission } = useAuth();
   const isSuperAdmin = user?.roles?.some(r => r.key === 'super_admin' || r.name === 'Super Administrator');
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
+
+  const canCreate = hasPermission('products:create');
+  const canUpdate = hasPermission('products:update');
+  const canDelete = hasPermission('products:delete');
 
   const { data: products = [], isLoading, error } = useQuery({
     queryKey: ['products'],
@@ -222,15 +226,20 @@ export function ProductsPage() {
   {
     id: 'actions',
     header: 'إجراءات',
-    cell: ({ row }) =>
-    <div className="flex items-center gap-1">
+    cell: ({ row }) => (canUpdate || canDelete) ? (
+      <div className="flex items-center gap-1">
+        {canUpdate && (
           <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(row.original)} title="تعديل">
             <Pencil className="size-4" />
           </Button>
+        )}
+        {canDelete && (
           <Button variant="ghost" size="icon" onClick={() => setDeleteTarget(row.original)} title="حذف">
             <Trash2 className="size-4 text-destructive" />
           </Button>
-        </div>
+        )}
+      </div>
+    ) : null
 
   }];
 
@@ -263,10 +272,12 @@ export function ProductsPage() {
               <Download className="size-4" />
               تصدير
             </Button>
-            <Button onClick={handleOpenCreate} className="flex-1 sm:flex-initial justify-center">
-              <Plus className="size-4" />
-              إضافة منتج
-            </Button>
+            {canCreate && (
+              <Button onClick={handleOpenCreate} className="flex-1 sm:flex-initial justify-center">
+                <Plus className="size-4" />
+                إضافة منتج
+              </Button>
+            )}
           </div>
         </CardHeader>
         <CardContent>

@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   AlertCircle,
   Info,
+  CheckCircle2,
   X,
   CheckCheck,
   Trash2,
@@ -18,19 +19,22 @@ import { useNotificationStore } from '../../lib/useNotificationStore';
 const TYPE_ICON = {
   error: AlertCircle,
   warning: AlertTriangle,
-  info: Info
+  info: Info,
+  success: CheckCircle2
 };
 
 const TYPE_COLOR = {
   error: 'text-destructive',
   warning: 'text-warning',
-  info: 'text-primary'
+  info: 'text-primary',
+  success: 'text-success'
 };
 
 const TYPE_BG = {
   error: 'bg-destructive/10 border-destructive/20',
   warning: 'bg-warning/10 border-warning/20',
-  info: 'bg-primary/10 border-primary/20'
+  info: 'bg-primary/10 border-primary/20',
+  success: 'bg-success/10 border-success/20'
 };
 
 export function NotificationBell() {
@@ -70,6 +74,8 @@ export function NotificationBell() {
           const message = JSON.parse(event.data);
           if (message.event === 'notifications_update') {
             queryClient.invalidateQueries({ queryKey: ['notifications'] });
+            queryClient.invalidateQueries({ queryKey: ['approval-requests'] });
+            queryClient.invalidateQueries({ queryKey: ['my-approval-requests'] });
           }
         } catch (err) {
           console.error('[websocket] Error processing message:', err);

@@ -62,7 +62,7 @@ const getNavCategories = (t) => [
   { to: '/users', label: t('sidebar.users'), icon: Users, permission: 'users:view' },
   { to: '/roles', label: t('sidebar.roles'), icon: Shield, permission: 'roles:view' },
   { to: '/reports', label: t('sidebar.reports'), icon: BarChart3, permission: 'reports:view' },
-  { to: '/settings', label: t('sidebar.settings'), icon: Settings, permission: 'settings:view' },
+  { to: '/settings', label: t('sidebar.settings'), icon: Settings },
   { to: '/audit-log', label: t('sidebar.auditLog'), icon: ScrollText, permission: 'settings:view' }]
 },
 {
