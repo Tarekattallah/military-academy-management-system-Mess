@@ -180,18 +180,18 @@ export function StockCountsPage() {
   }
 
   const filtered = stockCounts.filter((sc) => {
-    if (selectedWarehouse && sc.warehouse._id !== selectedWarehouse) return false;
+    if (selectedWarehouse && sc.warehouse?._id !== selectedWarehouse) return false;
     if (selectedStatus && sc.status !== selectedStatus) return false;
     return true;
   });
 
   const columns = [
   { accessorKey: 'countNumber', header: 'رقم الجرد', cell: ({ row }) => <span className="font-mono text-xs font-medium">{row.original.countNumber}</span> },
-  { accessorKey: 'warehouse', header: 'المستودع', cell: ({ row }) => row.original.warehouse.name },
+  { accessorKey: 'warehouse', header: 'المستودع', cell: ({ row }) => row.original.warehouse?.name || 'غير معروف' },
   { accessorKey: 'countDate', header: 'التاريخ', cell: ({ row }) => new Date(row.original.countDate).toLocaleDateString('ar-EG') },
   { accessorKey: 'status', header: 'الحالة', cell: ({ row }) => <Badge variant={STATUS_VARIANTS[row.original.status]}>{STATUS_LABELS[row.original.status]}</Badge> },
-  { accessorKey: 'items', header: 'البنود', cell: ({ row }) => <span className="font-mono">{row.original.items.length}</span> },
-  { accessorKey: 'createdBy', header: 'بواسطة', cell: ({ row }) => row.original.createdBy.displayName },
+  { accessorKey: 'items', header: 'البنود', cell: ({ row }) => <span className="font-mono">{row.original.items?.length || 0}</span> },
+  { accessorKey: 'createdBy', header: 'بواسطة', cell: ({ row }) => row.original.createdBy?.displayName || 'غير معروف' },
   { id: 'actions', header: 'إجراءات', cell: ({ row }) =>
     <div className="flex items-center gap-1">
         <Button variant="ghost" size="icon" onClick={() => handleView(row.original._id)} title="عرض"><Eye className="size-4" /></Button>
@@ -308,10 +308,10 @@ export function StockCountsPage() {
             <div className="grid grid-cols-2 gap-3">
               <div><p className="text-xs text-muted-foreground">رقم الجرد</p><p className="text-sm font-mono font-medium">{viewTarget.countNumber}</p></div>
               <div><p className="text-xs text-muted-foreground">الحالة</p><Badge variant={STATUS_VARIANTS[viewTarget.status]}>{STATUS_LABELS[viewTarget.status]}</Badge></div>
-              <div><p className="text-xs text-muted-foreground">المستودع</p><p className="text-sm font-medium">{viewTarget.warehouse.name}</p></div>
+              <div><p className="text-xs text-muted-foreground">المستودع</p><p className="text-sm font-medium">{viewTarget.warehouse?.name || 'غير معروف'}</p></div>
               <div><p className="text-xs text-muted-foreground">التاريخ</p><p className="text-sm">{new Date(viewTarget.countDate).toLocaleDateString('ar-EG')}</p></div>
-              <div><p className="text-xs text-muted-foreground">بواسطة</p><p className="text-sm">{viewTarget.createdBy.displayName}</p></div>
-              {viewTarget.approvedBy && <div><p className="text-xs text-muted-foreground">معتمد من</p><p className="text-sm">{viewTarget.approvedBy.displayName}</p></div>}
+              <div><p className="text-xs text-muted-foreground">بواسطة</p><p className="text-sm">{viewTarget.createdBy?.displayName || 'غير معروف'}</p></div>
+              {viewTarget.approvedBy && <div><p className="text-xs text-muted-foreground">معتمد من</p><p className="text-sm">{viewTarget.approvedBy?.displayName || 'غير معروف'}</p></div>}
             </div>
             {viewTarget.notes && <div><p className="text-xs text-muted-foreground">ملاحظات</p><p className="text-sm">{viewTarget.notes}</p></div>}
             <div>
@@ -377,7 +377,7 @@ export function StockCountsPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">المستودع:</span>
-                <span>{cancelTarget.warehouse.name}</span>
+                <span>{cancelTarget.warehouse?.name || 'غير معروف'}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">الحالة:</span>
