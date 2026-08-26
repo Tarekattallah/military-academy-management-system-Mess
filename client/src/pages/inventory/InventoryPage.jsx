@@ -232,7 +232,7 @@ export function InventoryPage() {
     accessorKey: 'quantity',
     header: 'الكمية',
     cell: ({ row }) =>
-    <span className="font-mono">{row.original.quantity}</span>
+    <span className="numeric">{row.original.quantity}</span>
 
   },
 {
@@ -441,15 +441,15 @@ export function InventoryPage() {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">الكمية</p>
-                <p className="text-sm font-mono">{viewTarget.quantity}</p>
+                <p className="text-sm numeric">{viewTarget.quantity}</p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">تكلفة الوحدة</p>
-                <p className="text-sm font-mono">{(viewTarget.unitCost ?? 0).toFixed(2)} ر.س</p>
+                <p className="text-sm numeric">{(viewTarget.unitCost ?? 0).toFixed(2)} ر.س</p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">التكلفة الإجمالية</p>
-                <p className="text-sm font-mono">{(viewTarget.totalCost ?? 0).toFixed(2)} ر.س</p>
+                <p className="text-sm numeric">{(viewTarget.totalCost ?? 0).toFixed(2)} ر.س</p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">بواسطة</p>

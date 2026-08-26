@@ -247,7 +247,7 @@ export function BatchesPage() {
   { accessorKey: 'batchNumber', header: 'رقم الدفعة', cell: ({ row }) => <span className="font-mono text-xs font-medium">{row.original.batchNumber}</span> },
   { accessorKey: 'product', header: 'المنتج', cell: ({ row }) => row.original.product.name },
   { accessorKey: 'warehouse', header: 'المستودع', cell: ({ row }) => row.original.warehouse.name },
-  { accessorKey: 'availableQuantity', header: 'الكمية المتاحة', cell: ({ row }) => <span className="font-mono">{row.original.availableQuantity}</span> },
+  { accessorKey: 'availableQuantity', header: 'الكمية المتاحة', cell: ({ row }) => <span className="numeric">{row.original.availableQuantity}</span> },
   { accessorKey: 'status', header: 'الحالة', cell: ({ row }) => <Badge variant={STATUS_VARIANTS[row.original.status]}>{STATUS_LABELS[row.original.status]}</Badge> },
   { accessorKey: 'expiryDate', header: 'تاريخ الصلاحية', cell: ({ row }) => row.original.expiryDate ? new Date(row.original.expiryDate).toLocaleDateString('ar-EG') : '-' },
   { id: 'actions', header: 'إجراءات', cell: ({ row }) =>
@@ -391,10 +391,10 @@ export function BatchesPage() {
               <div><p className="text-xs text-muted-foreground">الحالة</p><Badge variant={STATUS_VARIANTS[viewTarget.status]}>{STATUS_LABELS[viewTarget.status]}</Badge></div>
               <div><p className="text-xs text-muted-foreground">المنتج</p><p className="text-sm">{viewTarget.product.name}</p></div>
               <div><p className="text-xs text-muted-foreground">المستودع</p><p className="text-sm">{viewTarget.warehouse.name}</p></div>
-              <div><p className="text-xs text-muted-foreground">الكمية الأولية</p><p className="text-sm font-mono">{viewTarget.initialQuantity}</p></div>
-              <div><p className="text-xs text-muted-foreground">الكمية المتاحة</p><p className="text-sm font-mono">{viewTarget.availableQuantity}</p></div>
-              <div><p className="text-xs text-muted-foreground">الكمية المحجوزة</p><p className="text-sm font-mono">{viewTarget.reservedQuantity}</p></div>
-              <div><p className="text-xs text-muted-foreground">تكلفة الوحدة</p><p className="text-sm font-mono">{viewTarget.unitCost.toFixed(2)} ر.س</p></div>
+              <div><p className="text-xs text-muted-foreground">الكمية الأولية</p><p className="text-sm numeric">{viewTarget.initialQuantity}</p></div>
+              <div><p className="text-xs text-muted-foreground">الكمية المتاحة</p><p className="text-sm numeric">{viewTarget.availableQuantity}</p></div>
+              <div><p className="text-xs text-muted-foreground">الكمية المحجوزة</p><p className="text-sm numeric">{viewTarget.reservedQuantity}</p></div>
+              <div><p className="text-xs text-muted-foreground">تكلفة الوحدة</p><p className="text-sm numeric">{viewTarget.unitCost.toFixed(2)} ر.س</p></div>
               {viewTarget.lotNumber && <div><p className="text-xs text-muted-foreground">رقم اللوت</p><p className="text-sm">{viewTarget.lotNumber}</p></div>}
               {viewTarget.manufacturingDate && <div><p className="text-xs text-muted-foreground">تاريخ التصنيع</p><p className="text-sm">{new Date(viewTarget.manufacturingDate).toLocaleDateString('ar-EG')}</p></div>}
               {viewTarget.expiryDate && <div><p className="text-xs text-muted-foreground">تاريخ الصلاحية</p><p className="text-sm">{new Date(viewTarget.expiryDate).toLocaleDateString('ar-EG')}</p></div>}
@@ -441,7 +441,7 @@ export function BatchesPage() {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">الكمية المتاحة</p>
-                <p className="font-mono font-medium">{statusUpdateTarget.availableQuantity}</p>
+                <p className="numeric font-medium">{statusUpdateTarget.availableQuantity}</p>
               </div>
             </div>
 

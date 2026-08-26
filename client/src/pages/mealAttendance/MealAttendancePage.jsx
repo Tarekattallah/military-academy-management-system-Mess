@@ -367,34 +367,34 @@ export function MealAttendancePage() {
                     انحراف: {viewTarget.variancePercentage?.toLocaleString('ar-EG', { maximumFractionDigits: 1 })}%
                   </Badge>
                 </h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 numeric">
                   <div>
                     <span className="block text-[10px] text-muted-foreground font-medium mb-1">إجمالي التكلفة المعيارية</span>
-                    <span className="font-mono text-sm font-semibold">{viewTarget.totalStandardCost?.toLocaleString('ar-EG')} ج.م</span>
+                    <span className="numeric text-sm font-semibold">{viewTarget.totalStandardCost?.toLocaleString('ar-EG')} ج.م</span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-muted-foreground font-medium mb-1">إجمالي التكلفة الفعلية (الاستهلاك)</span>
-                    <span className="font-mono text-sm font-semibold text-primary">{viewTarget.totalActualCost?.toLocaleString('ar-EG')} ج.م</span>
+                    <span className="block text-[10px] text-muted-foreground font-medium mb-1 numeric">إجمالي التكلفة الفعلية (الاستهلاك)</span>
+                    <span className="numeric text-sm font-semibold text-primary">{viewTarget.totalActualCost?.toLocaleString('ar-EG')} ج.م</span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-muted-foreground font-medium mb-1">تكلفة الهدر</span>
-                    <span className="font-mono text-sm font-semibold text-destructive">{viewTarget.totalWasteCost?.toLocaleString('ar-EG')} ج.م</span>
+                    <span className="block text-[10px] text-muted-foreground font-medium mb-1 numeric">تكلفة الهدر</span>
+                    <span className="numeric text-sm font-semibold text-destructive">{viewTarget.totalWasteCost?.toLocaleString('ar-EG')} ج.م</span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-muted-foreground font-medium mb-1">التكلفة التشغيلية (الفعلي + الهدر)</span>
-                    <span className="font-mono text-sm font-semibold text-orange-600">{(viewTarget.totalActualCost + viewTarget.totalWasteCost)?.toLocaleString('ar-EG')} ج.م</span>
+                    <span className="block text-[10px] text-muted-foreground font-medium mb-1 numeric">التكلفة التشغيلية (الفعلي + الهدر)</span>
+                    <span className="numeric text-sm font-semibold text-orange-600">{(viewTarget.totalActualCost + viewTarget.totalWasteCost)?.toLocaleString('ar-EG')} ج.م</span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-muted-foreground font-medium mb-1">التكلفة المعيارية للفرد</span>
-                    <span className="font-mono text-sm font-medium">{viewTarget.standardCostPerServing?.toLocaleString('ar-EG', { maximumFractionDigits: 2 })} ج.م</span>
+                    <span className="block text-[10px] text-muted-foreground font-medium mb-1 numeric">التكلفة المعيارية للفرد</span>
+                    <span className="numeric text-sm font-medium">{viewTarget.standardCostPerServing?.toLocaleString('ar-EG', { maximumFractionDigits: 2 })} ج.م</span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-muted-foreground font-medium mb-1">التكلفة الفعلية للفرد</span>
-                    <span className="font-mono text-sm font-medium">{viewTarget.actualCostPerServing?.toLocaleString('ar-EG', { maximumFractionDigits: 2 })} ج.م</span>
+                    <span className="block text-[10px] text-muted-foreground font-medium mb-1 numeric">التكلفة الفعلية للفرد</span>
+                    <span className="numeric text-sm font-medium">{viewTarget.actualCostPerServing?.toLocaleString('ar-EG', { maximumFractionDigits: 2 })} ج.م</span>
                   </div>
                   <div className="col-span-2">
                     <span className="block text-[10px] text-muted-foreground font-medium mb-1">قيمة الانحراف (الفعلي - المعياري)</span>
-                    <span className={`font-mono text-sm font-bold ${viewTarget.varianceAmount > 0 ? 'text-destructive' : 'text-success'}`}>
+                    <span className={`numeric text-sm font-bold ${viewTarget.varianceAmount > 0 ? 'text-destructive' : 'text-success'}`}>
                       {viewTarget.varianceAmount > 0 ? '+' : ''}{viewTarget.varianceAmount?.toLocaleString('ar-EG')} ج.م
                     </span>
                   </div>
@@ -420,9 +420,9 @@ export function MealAttendancePage() {
                   <tr key={idx} className="border-t border-border">
                         <td className="p-2 font-medium">{item.product?.name}</td>
                         <td className="p-2 font-mono text-xs">{item.batch?.batchNumber}</td>
-                        <td className="p-2 font-mono">{item.plannedQuantity.toLocaleString('ar-EG')}</td>
-                        <td className="p-2 font-mono font-semibold text-primary">{item.actualQuantity.toLocaleString('ar-EG')}</td>
-                        <td className="p-2 font-mono text-destructive">{item.wastageQuantity.toLocaleString('ar-EG')}</td>
+                        <td className="p-2 numeric">{item.plannedQuantity.toLocaleString('ar-EG')}</td>
+                        <td className="p-2 numeric font-semibold text-primary">{item.actualQuantity.toLocaleString('ar-EG')}</td>
+                        <td className="p-2 numeric text-destructive">{item.wastageQuantity.toLocaleString('ar-EG')}</td>
                       </tr>
                   )}
                   </tbody>
@@ -518,7 +518,7 @@ export function MealAttendancePage() {
           </div>
         }>
         
-        <form id="complete-form" onSubmit={completeForm.handleSubmit(onSubmitComplete)} className="space-y-4">
+        <form id="complete-form" onSubmit={completeForm.handleSubmit(onSubmitComplete)} className="space-y-4 numeric">
           
           <div className="grid grid-cols-2 gap-4 bg-primary/5 p-4 rounded-lg border border-primary/20">
             <div>
@@ -561,7 +561,7 @@ export function MealAttendancePage() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-5 gap-2 items-start">
+                  <div className="grid grid-cols-5 gap-2 items-start numeric">
                     <div>
                       <span className="block text-[10px] text-muted-foreground font-medium mb-1">المخطط</span>
                       <span className="font-mono text-sm block h-9 leading-9 font-semibold text-primary border rounded-md px-3 bg-background flex items-center">

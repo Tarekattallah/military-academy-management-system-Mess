@@ -190,7 +190,7 @@ export function StockCountsPage() {
   { accessorKey: 'warehouse', header: 'المستودع', cell: ({ row }) => row.original.warehouse?.name || 'غير معروف' },
   { accessorKey: 'countDate', header: 'التاريخ', cell: ({ row }) => new Date(row.original.countDate).toLocaleDateString('ar-EG') },
   { accessorKey: 'status', header: 'الحالة', cell: ({ row }) => <Badge variant={STATUS_VARIANTS[row.original.status]}>{STATUS_LABELS[row.original.status]}</Badge> },
-  { accessorKey: 'items', header: 'البنود', cell: ({ row }) => <span className="font-mono">{row.original.items?.length || 0}</span> },
+  { accessorKey: 'items', header: 'البنود', cell: ({ row }) => <span className="numeric">{row.original.items?.length || 0}</span> },
   { accessorKey: 'createdBy', header: 'بواسطة', cell: ({ row }) => row.original.createdBy?.displayName || 'غير معروف' },
   { id: 'actions', header: 'إجراءات', cell: ({ row }) =>
     <div className="flex items-center gap-1">
@@ -324,10 +324,10 @@ export function StockCountsPage() {
                       <div className="flex items-center justify-between"><p className="font-medium">{item.product.name}</p><span className="font-mono text-xs">{item.product.sku}</span></div>
                       <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                         <span>الدفعة: <span className="font-mono">{item.batch.batchNumber}</span></span>
-                        <span>النظام: <span className="font-mono">{item.systemQuantity}</span></span>
-                        <span>فعلي: <span className="font-mono">{item.physicalQuantity}</span></span>
+                        <span>النظام: <span className="numeric">{item.systemQuantity}</span></span>
+                        <span>فعلي: <span className="numeric">{item.physicalQuantity}</span></span>
                         <span className={diff !== 0 ? 'text-destructive font-medium' : ''}>
-                          الفرق: <span className="font-mono">{diff >= 0 ? `+${diff}` : diff}</span>
+                          الفرق: <span className="numeric">{diff >= 0 ? `+${diff}` : diff}</span>
                         </span>
                       </div>
                     </div>);

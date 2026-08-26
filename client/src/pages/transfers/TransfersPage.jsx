@@ -230,7 +230,7 @@ export function TransfersPage() {
     accessorKey: 'items',
     header: 'البنود',
     cell: ({ row }) =>
-    <span className="font-mono">{row.original.items.length}</span>
+    <span className="numeric">{row.original.items.length}</span>
 
   },
   {
@@ -494,8 +494,8 @@ export function TransfersPage() {
                     <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                       <span>الدفعة المصدر: <span className="font-mono">{item.sourceBatch?.batchNumber ?? '—'}</span></span>
                       <span>دفعة الوجهة: <span className="font-mono">{item.destinationBatchNumber}</span></span>
-                      <span>الكمية: <span className="font-mono">{item.quantity}</span></span>
-                      <span>التكلفة: <span className="font-mono">{(item.unitCost ?? 0).toFixed(2)} ر.س</span></span>
+                      <span>الكمية: <span className="numeric">{item.quantity}</span></span>
+                      <span>التكلفة: <span className="numeric">{(item.unitCost ?? 0).toFixed(2)} ر.س</span></span>
                     </div>
                   </div>
               )}

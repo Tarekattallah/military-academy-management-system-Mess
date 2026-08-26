@@ -57,6 +57,19 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@layer utilities {
+  .numeric {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .kpi-number {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-weight: 700; /* bold */
+    letter-spacing: -0.025em; /* tracking-tight */
+  }
+}
+
 /* Responsive typography */
 html {
   font-size: 16px;

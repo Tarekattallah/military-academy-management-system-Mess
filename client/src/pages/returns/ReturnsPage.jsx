@@ -234,7 +234,7 @@ export function ReturnsPage() {
     <Badge variant={STATUS_VARIANTS[row.original.status]}>{STATUS_LABELS[row.original.status]}</Badge>
 
   },
-  { accessorKey: 'items', header: 'البنود', cell: ({ row }) => <span className="font-mono">{row.original.items.length}</span> },
+  { accessorKey: 'items', header: 'البنود', cell: ({ row }) => <span className="numeric">{row.original.items.length}</span> },
   { accessorKey: 'createdBy', header: 'بواسطة', cell: ({ row }) => row.original.createdBy?.displayName || 'غير معروف' },
   {
     id: 'actions',
@@ -403,7 +403,7 @@ export function ReturnsPage() {
                     <div className="flex items-center justify-between"><p className="font-medium">{item.product.name}</p><span className="font-mono text-xs">{item.product.sku}</span></div>
                     <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                       <span>الدفعة: <span className="font-mono">{item.batch.batchNumber}</span></span>
-                      <span>الكمية: <span className="font-mono">{item.quantity}</span></span>
+                      <span>الكمية: <span className="numeric">{item.quantity}</span></span>
                     </div>
                   </div>
               )}

@@ -169,7 +169,7 @@ export function AuditLogPage() {
 
         {/* Results */}
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
+          <CardHeader className="flex flex-row items-center justify-between numeric">
             <CardTitle className="flex items-center gap-2">
               <ClipboardList className="size-5" />
               سجل النشاطات
@@ -216,7 +216,7 @@ export function AuditLogPage() {
                   </thead>
                   <tbody className="divide-y divide-border">
                     {logs.map((log) =>
-                  <tr key={log._id} className="hover:bg-secondary/50">
+                  <tr key={log._id} className="hover:bg-secondary/50 numeric">
                         <td className="px-3 py-2 text-xs text-muted-foreground whitespace-nowrap">
                           {new Date(log.createdAt).toLocaleString('ar-EG')}
                         </td>

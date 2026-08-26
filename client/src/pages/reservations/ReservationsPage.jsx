@@ -313,8 +313,8 @@ export function ReservationsPage() {
                   <tr key={idx} className="border-t border-border">
                         <td className="p-2 font-medium">{item.product?.name}</td>
                         <td className="p-2 font-mono text-xs">{item.batch?.batchNumber}</td>
-                        <td className="p-2 font-mono font-semibold text-primary">{item.reservedQuantity.toLocaleString('ar-EG')}</td>
-                        <td className="p-2 font-mono text-muted-foreground">{item.consumedQuantity.toLocaleString('ar-EG')}</td>
+                        <td className="p-2 numeric font-semibold text-primary">{item.reservedQuantity.toLocaleString('ar-EG')}</td>
+                        <td className="p-2 numeric text-muted-foreground">{item.consumedQuantity.toLocaleString('ar-EG')}</td>
                       </tr>
                   )}
                   </tbody>

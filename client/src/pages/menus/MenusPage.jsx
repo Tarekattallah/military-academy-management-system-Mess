@@ -299,7 +299,7 @@ export function MenusPage() {
                       <p className="font-bold text-foreground">{item.recipe?.name}</p>
                       {item.notes && <p className="text-xs text-muted-foreground mt-0.5">{item.notes}</p>}
                     </div>
-                    <span className="font-semibold text-primary">
+                    <span className="font-semibold text-primary numeric">
                       {item.plannedServings.toLocaleString('ar-EG')} حصة مخطط لها
                     </span>
                   </div>

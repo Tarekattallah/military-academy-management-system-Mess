@@ -40,7 +40,7 @@ export function StockSnapshotTable({ title, snapshot = [] }) {
                 <td className="px-4 py-2">{item.batch?.batchNumber || item.batch}</td>
                 <td className="px-4 py-2">{item.unit?.name || item.unit}</td>
                 <td className="px-4 py-2 font-semibold">{item.quantity}</td>
-                <td className="px-4 py-2">
+                <td className="px-4 py-2 numeric">
                   {item.totalValue ? item.totalValue.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' }) : '-'}
                 </td>
               </tr>

@@ -96,7 +96,7 @@ export function PurchaseOrdersPage() {
       header: t('purchaseOrders.fields.totalPrice'),
       accessorKey: 'subtotal',
       cell: ({ row }) => (
-        <span className="font-medium">
+        <span className="font-medium numeric">
           {row.original.subtotal?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
         </span>
       )

@@ -192,21 +192,21 @@ export function RecipesPage() {
     accessorKey: 'yield',
     header: 'حصص التقديم',
     cell: ({ row }) =>
-    <span>{row.original.yield.toLocaleString('ar-EG')} حصة</span>
+    <span className="numeric">{row.original.yield.toLocaleString('ar-EG')} حصة</span>
 
   },
   {
     accessorKey: 'standardCost',
     header: 'التكلفة المعيارية',
     cell: ({ row }) =>
-    <span className="font-semibold text-primary">{(row.original.standardCost || 0).toLocaleString('ar-EG')} جنيه</span>
+    <span className="font-semibold text-primary numeric">{(row.original.standardCost || 0).toLocaleString('ar-EG')} جنيه</span>
   },
   {
     id: 'costPerServing',
     header: 'التكلفة للفرد',
     cell: ({ row }) => {
       const costPerServing = (row.original.standardCost || 0) / (row.original.yield || 1);
-      return <span className="font-medium text-muted-foreground">{costPerServing.toLocaleString('ar-EG', { maximumFractionDigits: 2 })} جنيه</span>;
+      return <span className="font-medium text-muted-foreground numeric">{costPerServing.toLocaleString('ar-EG', { maximumFractionDigits: 2 })} جنيه</span>;
     }
   },
   {
@@ -310,7 +310,7 @@ export function RecipesPage() {
                 {viewTarget.items.map((item, idx) =>
               <div key={idx} className="flex justify-between items-center p-2.5 text-sm">
                     <span className="font-medium text-foreground">{item.product?.name}</span>
-                    <span className="font-mono font-semibold text-primary">
+                    <span className="font-mono font-semibold text-primary numeric">
                       {item.quantity.toLocaleString('ar-EG')} {item.unit?.name}
                     </span>
                   </div>

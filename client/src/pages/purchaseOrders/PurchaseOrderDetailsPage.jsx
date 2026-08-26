@@ -253,7 +253,7 @@ export function PurchaseOrderDetailsPage() {
           </div>
           <div>
             <h3 className="text-sm font-medium text-muted-foreground">{t('purchaseOrders.fields.totalPrice')}</h3>
-            <p className="text-2xl font-bold">{po.subtotal?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+            <p className="text-2xl font-bold numeric">{po.subtotal?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
           </div>
         </div>
 

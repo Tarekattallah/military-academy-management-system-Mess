@@ -190,7 +190,7 @@ export function PurchaseRequestDetailsPage() {
                       {pr.items.map((item, index) => (
                         <tr key={index} className="hover:bg-muted/50">
                           <td className="p-3 font-medium">{item.product?.name || '—'}</td>
-                          <td className="p-3 font-mono">{item.quantity}</td>
+                          <td className="p-3 numeric">{item.quantity}</td>
                           <td className="p-3">{item.unit?.name || '—'}</td>
                           <td className="p-3 text-muted-foreground max-w-[200px] truncate" title={item.notes}>{item.notes || '—'}</td>
                         </tr>
@@ -240,7 +240,7 @@ export function PurchaseRequestDetailsPage() {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">{t('purchaseRequests.fields.createdAt')}</p>
-                  <p className="font-medium" dir="ltr">{new Date(pr.createdAt).toLocaleString('ar-EG')}</p>
+                  <p className="font-medium numeric" dir="ltr">{new Date(pr.createdAt).toLocaleString('ar-EG')}</p>
                 </div>
               </CardContent>
             </Card>
@@ -259,7 +259,7 @@ export function PurchaseRequestDetailsPage() {
                       </div>
                       <div>
                         <p className="text-sm text-muted-foreground">{t('purchaseRequests.fields.approvedAt')}</p>
-                        <p className="font-medium" dir="ltr">{new Date(pr.approvedAt).toLocaleString('ar-EG')}</p>
+                        <p className="font-medium numeric" dir="ltr">{new Date(pr.approvedAt).toLocaleString('ar-EG')}</p>
                       </div>
                     </>
                   )}
@@ -271,7 +271,7 @@ export function PurchaseRequestDetailsPage() {
                       </div>
                       <div>
                         <p className="text-sm text-muted-foreground">{t('purchaseRequests.fields.rejectedAt')}</p>
-                        <p className="font-medium" dir="ltr">{new Date(pr.rejectedAt).toLocaleString('ar-EG')}</p>
+                        <p className="font-medium numeric" dir="ltr">{new Date(pr.rejectedAt).toLocaleString('ar-EG')}</p>
                       </div>
                     </>
                   )}

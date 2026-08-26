@@ -156,7 +156,7 @@ export function PurchaseRequestsPage() {
     {
       accessorKey: 'items',
       header: t('purchaseRequests.fields.items'),
-      cell: ({ row }) => <span className="font-mono">{row.original.items.length}</span>
+      cell: ({ row }) => <span className="numeric">{row.original.items.length}</span>
     },
     {
       accessorKey: 'createdAt',

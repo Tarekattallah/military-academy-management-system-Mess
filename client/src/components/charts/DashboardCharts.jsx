@@ -66,7 +66,7 @@ export function DonutPieChart({
               {subtitle && <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>}
             </div>
           </div>
-          <Badge variant="outline" className="text-xs font-mono">
+          <Badge variant="outline" className="text-xs numeric">
             {total.toLocaleString('ar-EG')}
           </Badge>
         </div>
@@ -110,8 +110,8 @@ export function DonutPieChart({
               </svg>
 
               {/* Center Text */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-                <span className="text-2xl font-bold text-foreground">
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none numeric">
+                <span className="text-2xl numeric font-bold text-foreground">
                   {centerValue !== undefined ? centerValue : total.toLocaleString('ar-EG')}
                 </span>
                 <span className="text-xs text-muted-foreground font-medium">{centerLabel}</span>
@@ -135,9 +135,9 @@ export function DonutPieChart({
                       />
                       <span className="font-medium text-foreground truncate">{item.label}</span>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-bold text-foreground">{val.toLocaleString('ar-EG')}</span>
-                      <span className="text-muted-foreground text-[10px] w-9 text-left font-mono">
+                    <div className="flex items-center gap-2 shrink-0 numeric">
+                      <span className="numeric font-bold text-foreground">{val.toLocaleString('ar-EG')}</span>
+                      <span className="text-muted-foreground text-[10px] w-9 text-left numeric">
                         ({pct}%)
                       </span>
                     </div>
@@ -198,7 +198,7 @@ export function VerticalBarChart({
                 return (
                   <div key={idx} className="flex flex-col items-center gap-2 h-full justify-end group">
                     {/* Top Value Tag */}
-                    <span className="text-[11px] font-bold text-foreground transition-transform group-hover:-translate-y-1">
+                    <span className="text-[11px] numeric font-bold text-foreground transition-transform group-hover:-translate-y-1">
                       {val.toLocaleString('ar-EG')}{valueSuffix ? ` ${valueSuffix}` : ''}
                     </span>
 
@@ -276,29 +276,29 @@ export function HorizontalBarList({
 
               return (
                 <div key={idx} className="space-y-1.5 bg-muted/20 p-2.5 rounded-xl border border-border/40">
-                  <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-mono text-muted-foreground font-bold text-[11px] w-4">
-                        #{idx + 1}
-                      </span>
-                      <span className="font-semibold text-foreground truncate">{item.label}</span>
-                      {item.subLabel && (
-                        <span className="text-[10px] text-muted-foreground font-mono">
-                          ({item.subLabel})
+                    <div className="flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="numeric text-muted-foreground font-bold text-[11px] w-4">
+                          #{idx + 1}
                         </span>
-                      )}
+                        <span className="font-semibold text-foreground truncate">{item.label}</span>
+                        {item.subLabel && (
+                          <span className="text-[10px] text-muted-foreground font-mono">
+                            ({item.subLabel})
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0 numeric">
+                        <span className="numeric font-bold text-primary">
+                          {val.toLocaleString('ar-EG')} {valueSuffix}
+                        </span>
+                        {item.totalCost !== undefined && (
+                          <Badge variant="secondary" className="text-[10px] numeric">
+                            {Number(item.totalCost).toLocaleString('ar-EG')} {costSuffix}
+                          </Badge>
+                        )}
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-bold text-primary">
-                        {val.toLocaleString('ar-EG')} {valueSuffix}
-                      </span>
-                      {item.totalCost !== undefined && (
-                        <Badge variant="secondary" className="text-[10px] font-mono">
-                          {Number(item.totalCost).toLocaleString('ar-EG')} {costSuffix}
-                        </Badge>
-                      )}
-                    </div>
-                  </div>
 
                   {/* Horizontal Bar */}
                   <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
@@ -360,7 +360,7 @@ export function ComparisonGaugeCard({
         {/* Big percentage & bar */}
         <div className="space-y-2">
           <div className="flex items-baseline justify-between">
-            <span className="text-3xl font-black text-foreground">{safeRate}%</span>
+            <span className="text-3xl numeric font-black text-foreground">{safeRate}%</span>
             <span className="text-xs text-muted-foreground font-medium">نسبة الإنجاز والمطابقة</span>
           </div>
 
@@ -385,7 +385,7 @@ export function ComparisonGaugeCard({
               <BookOpen className="size-3.5 text-indigo-500" />
               <span>{plannedLabel}</span>
             </div>
-            <div className="text-xl font-bold text-foreground mt-1">
+            <div className="text-xl numeric font-bold text-foreground mt-1">
               {Number(planned || 0).toLocaleString('ar-EG')}
             </div>
           </div>
@@ -395,7 +395,7 @@ export function ComparisonGaugeCard({
               <UtensilsCrossed className="size-3.5 text-emerald-500" />
               <span>{actualLabel}</span>
             </div>
-            <div className="text-xl font-bold text-foreground mt-1">
+            <div className="text-xl numeric font-bold text-foreground mt-1">
               {Number(actual || 0).toLocaleString('ar-EG')}
             </div>
           </div>
@@ -458,12 +458,12 @@ export function WarehouseStatsChart({ warehouses = [] }) {
                       <span className="text-muted-foreground font-medium">({prods} منتج)</span>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 numeric">
                       <span className="text-muted-foreground">
-                        الكمية: <strong className="text-foreground">{qty.toLocaleString('ar-EG')}</strong>
+                        الكمية: <strong className="text-foreground numeric">{qty.toLocaleString('ar-EG')}</strong>
                       </span>
-                      <span className="text-muted-foreground">
-                        القيمة: <strong className="text-emerald-600">{val.toLocaleString('ar-EG')} ر.س</strong>
+                      <span className="text-muted-foreground numeric">
+                        القيمة: <strong className="text-emerald-600 numeric">{val.toLocaleString('ar-EG')} ر.س</strong>
                       </span>
                       {low > 0 && (
                         <Badge variant="destructive" className="text-[10px]">

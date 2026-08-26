@@ -261,7 +261,7 @@ export function NotificationsPage() {
                         <p className="text-xs text-muted-foreground leading-relaxed mt-1">
                           {n.message}
                         </p>
-                        <p className="text-[11px] text-muted-foreground/70 mt-2 font-mono">
+                        <p className="text-[11px] text-muted-foreground/70 mt-2 font-mono numeric">
                           {new Date(n.createdAt).toLocaleString('ar-EG', {
                           dateStyle: 'medium',
                           timeStyle: 'short'

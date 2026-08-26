@@ -130,18 +130,18 @@ export function ReportsPage() {
         return [
         { accessorKey: 'productName', header: 'المنتج' },
         { accessorKey: 'warehouseName', header: 'المستودع' },
-        { accessorKey: 'inboundQty', header: 'الوارد الكلي', cell: ({ row }) => <span className="font-mono text-success">+{row.original.inboundQty || 0}</span> },
-        { accessorKey: 'outboundQty', header: 'المنصرف الكلي', cell: ({ row }) => <span className="font-mono text-destructive">-{row.original.outboundQty || 0}</span> },
-        { accessorKey: 'adjustmentQty', header: 'التسويات', cell: ({ row }) => <span className="font-mono">{row.original.adjustmentQty || 0}</span> },
-        { accessorKey: 'endingQty', header: 'الرصيد المتبقي', cell: ({ row }) => <span className="font-mono font-bold text-primary">{row.original.endingQty || 0}</span> }];
+        { accessorKey: 'inboundQty', header: 'الوارد الكلي', cell: ({ row }) => <span className="numeric text-success">+{row.original.inboundQty || 0}</span> },
+        { accessorKey: 'outboundQty', header: 'المنصرف الكلي', cell: ({ row }) => <span className="numeric text-destructive">-{row.original.outboundQty || 0}</span> },
+        { accessorKey: 'adjustmentQty', header: 'التسويات', cell: ({ row }) => <span className="numeric">{row.original.adjustmentQty || 0}</span> },
+        { accessorKey: 'endingQty', header: 'الرصيد المتبقي', cell: ({ row }) => <span className="numeric font-bold text-primary">{row.original.endingQty || 0}</span> }];
 
       case 'batches':
         return [
         { accessorKey: 'batchNumber', header: 'رقم الدفعة', cell: ({ row }) => <span className="font-mono font-semibold">{row.original.batchNumber}</span> },
         { accessorKey: 'productName', header: 'المنتج' },
         { accessorKey: 'warehouseName', header: 'المستودع' },
-        { accessorKey: 'initialQuantity', header: 'الكمية الأصلية', cell: ({ row }) => <span className="font-mono">{row.original.initialQuantity}</span> },
-        { accessorKey: 'availableQuantity', header: 'المتاح حالياً', cell: ({ row }) => <span className="font-mono text-primary font-semibold">{row.original.availableQuantity}</span> },
+        { accessorKey: 'initialQuantity', header: 'الكمية الأصلية', cell: ({ row }) => <span className="numeric">{row.original.initialQuantity}</span> },
+        { accessorKey: 'availableQuantity', header: 'المتاح حالياً', cell: ({ row }) => <span className="numeric text-primary font-semibold">{row.original.availableQuantity}</span> },
         { accessorKey: 'status', header: 'الحالة', cell: ({ row }) => {
             const statusColors = { active: 'success', expired: 'destructive', depleted: 'secondary', near_expiry: 'warning' };
             const statusLabels = { active: 'نشط', expired: 'منتهي الصلاحية', depleted: 'مستنفذ', near_expiry: 'قريب الانتهاء' };
@@ -155,8 +155,8 @@ export function ReportsPage() {
         { accessorKey: 'receivingNumber', header: 'رقم المستند' },
         { accessorKey: 'supplierName', header: 'المورد' },
         { accessorKey: 'warehouseName', header: 'المستودع المستلم' },
-        { accessorKey: 'totalItems', header: 'عدد الأصناف', cell: ({ row }) => <span className="font-mono">{row.original.totalItems || 0}</span> },
-        { accessorKey: 'totalCost', header: 'التكلفة الإجمالية', cell: ({ row }) => <span className="font-mono font-bold text-success">{row.original.totalCost?.toLocaleString('ar-EG')} ر.س</span> },
+        { accessorKey: 'totalItems', header: 'عدد الأصناف', cell: ({ row }) => <span className="numeric">{row.original.totalItems || 0}</span> },
+        { accessorKey: 'totalCost', header: 'التكلفة الإجمالية', cell: ({ row }) => <span className="numeric font-bold text-success">{row.original.totalCost?.toLocaleString('ar-EG')} ر.س</span> },
         { accessorKey: 'receivedDate', header: 'تاريخ الاستلام', cell: ({ row }) => row.original.receivedDate ? new Date(row.original.receivedDate).toLocaleDateString('ar-EG') : '-' }];
 
       case 'transfers':
@@ -164,7 +164,7 @@ export function ReportsPage() {
         { accessorKey: 'transferNumber', header: 'رقم التحويل' },
         { accessorKey: 'fromWarehouseName', header: 'المستودع المرسل' },
         { accessorKey: 'toWarehouseName', header: 'المستودع المستقبل' },
-        { accessorKey: 'totalItems', header: 'الأصناف', cell: ({ row }) => <span className="font-mono">{row.original.totalItems || 0}</span> },
+        { accessorKey: 'totalItems', header: 'الأصناف', cell: ({ row }) => <span className="numeric">{row.original.totalItems || 0}</span> },
         { accessorKey: 'status', header: 'الحالة', cell: ({ row }) => row.original.status === 'completed' ? 'مكتمل' : 'قيد التحويل' },
         { accessorKey: 'transferDate', header: 'التاريخ', cell: ({ row }) => row.original.transferDate ? new Date(row.original.transferDate).toLocaleDateString('ar-EG') : '-' }];
 
@@ -173,7 +173,7 @@ export function ReportsPage() {
         { accessorKey: 'wasteNumber', header: 'رقم الهدر' },
         { accessorKey: 'warehouseName', header: 'المستودع' },
         { accessorKey: 'productName', header: 'المنتج' },
-        { accessorKey: 'quantity', header: 'الكمية التالفة', cell: ({ row }) => <span className="font-mono text-destructive">{row.original.quantity}</span> },
+        { accessorKey: 'quantity', header: 'الكمية التالفة', cell: ({ row }) => <span className="numeric text-destructive">{row.original.quantity}</span> },
         { accessorKey: 'reason', header: 'السبب' },
         { accessorKey: 'wasteDate', header: 'التاريخ', cell: ({ row }) => row.original.wasteDate ? new Date(row.original.wasteDate).toLocaleDateString('ar-EG') : '-' }];
 
@@ -183,7 +183,7 @@ export function ReportsPage() {
         { accessorKey: 'requestingUnit', header: 'الجهة الطالبة' },
         { accessorKey: 'warehouseName', header: 'المستودع' },
         { accessorKey: 'status', header: 'الحالة', cell: ({ row }) => row.original.status },
-        { accessorKey: 'totalCost', header: 'القيمة التقديرية', cell: ({ row }) => <span className="font-mono">{row.original.totalCost || 0} ر.س</span> },
+        { accessorKey: 'totalCost', header: 'القيمة التقديرية', cell: ({ row }) => <span className="numeric">{row.original.totalCost || 0} ر.س</span> },
         { accessorKey: 'reservedDate', header: 'تاريخ الحجز', cell: ({ row }) => row.original.reservedDate ? new Date(row.original.reservedDate).toLocaleDateString('ar-EG') : '-' }];
 
       case 'meal-distributions':
@@ -196,14 +196,14 @@ export function ReportsPage() {
             return <span className={`inline-flex px-2 py-0.5 rounded text-xs font-medium bg-${statusColors[row.original.status] || 'secondary'}/10 text-${statusColors[row.original.status] || 'secondary'}`}>{statusLabels[row.original.status] || row.original.status}</span>;
           }
         },
-        { accessorKey: 'totalItems', header: 'الأصناف المستهلكة', cell: ({ row }) => <span className="font-mono">{row.original.items?.length || 0}</span> },
+        { accessorKey: 'totalItems', header: 'الأصناف المستهلكة', cell: ({ row }) => <span className="numeric">{row.original.items?.length || 0}</span> },
         { accessorKey: 'distributionDate', header: 'التاريخ', cell: ({ row }) => row.original.distributionDate ? new Date(row.original.distributionDate).toLocaleDateString('ar-EG') : '-' }];
 
       case 'consumption':
         return [
         { accessorKey: 'productName', header: 'المنتج الغذائي' },
         { accessorKey: 'transactionCount', header: 'مرات الصرف', cell: ({ row }) => <span className="font-mono text-muted-foreground">{row.original.transactionCount || 0}</span> },
-        { accessorKey: 'totalConsumed', header: 'الكمية المستهلكة', cell: ({ row }) => <span className="font-mono text-primary font-bold">{row.original.totalConsumed || 0}</span> }];
+        { accessorKey: 'totalConsumed', header: 'الكمية المستهلكة', cell: ({ row }) => <span className="numeric text-primary font-bold">{row.original.totalConsumed || 0}</span> }];
 
       default:
         return [];

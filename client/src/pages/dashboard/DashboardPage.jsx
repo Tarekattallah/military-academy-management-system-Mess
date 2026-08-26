@@ -88,7 +88,7 @@ function KpiCard({
         </div>
       </CardHeader>
       <CardContent>
-        <p className={`text-lg sm:text-xl md:text-2xl font-semibold tabular-nums min-w-0 break-words ${valueColorMap[tone]}`}>
+        <p className={`text-lg sm:text-xl md:text-2xl kpi-number min-w-0 break-words ${valueColorMap[tone]}`}>
           {typeof value === 'number' ? value.toLocaleString('ar-EG') : value}
         </p>
       </CardContent>

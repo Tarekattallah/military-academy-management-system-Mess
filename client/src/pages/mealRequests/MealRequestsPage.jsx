@@ -350,7 +350,7 @@ export function MealRequestsPage() {
                 {viewTarget.items.map((item, idx) =>
               <div key={idx} className="flex justify-between items-center p-3 text-sm">
                     <span className="font-bold text-foreground">{item.recipe?.name}</span>
-                    <span className="font-semibold text-primary">
+                    <span className="font-semibold text-primary numeric">
                       {item.requestedServings.toLocaleString('ar-EG')} حصة مطلوبة
                     </span>
                   </div>
