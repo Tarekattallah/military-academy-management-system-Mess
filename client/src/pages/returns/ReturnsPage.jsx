@@ -235,7 +235,7 @@ export function ReturnsPage() {
 
   },
   { accessorKey: 'items', header: 'البنود', cell: ({ row }) => <span className="font-mono">{row.original.items.length}</span> },
-  { accessorKey: 'createdBy', header: 'بواسطة', cell: ({ row }) => row.original.createdBy.displayName },
+  { accessorKey: 'createdBy', header: 'بواسطة', cell: ({ row }) => row.original.createdBy?.displayName || 'غير معروف' },
   {
     id: 'actions',
     header: 'إجراءات',
@@ -390,7 +390,7 @@ export function ReturnsPage() {
               <div><p className="text-xs text-muted-foreground">المستودع</p><p className="text-sm font-medium">{viewTarget.warehouse.name}</p></div>
               <div><p className="text-xs text-muted-foreground">الحالة</p><Badge variant={STATUS_VARIANTS[viewTarget.status]}>{STATUS_LABELS[viewTarget.status]}</Badge></div>
               <div><p className="text-xs text-muted-foreground">التاريخ</p><p className="text-sm">{new Date(viewTarget.returnDate).toLocaleDateString('ar-EG')}</p></div>
-              <div><p className="text-xs text-muted-foreground">بواسطة</p><p className="text-sm">{viewTarget.createdBy.displayName}</p></div>
+              <div><p className="text-xs text-muted-foreground">بواسطة</p><p className="text-sm">{viewTarget.createdBy?.displayName || 'غير معروف'}</p></div>
               {viewTarget.supplier && <div><p className="text-xs text-muted-foreground">المورد</p><p className="text-sm">{viewTarget.supplier.name}</p></div>}
             </div>
             {viewTarget.reason && <div><p className="text-xs text-muted-foreground">السبب</p><p className="text-sm">{viewTarget.reason}</p></div>}
