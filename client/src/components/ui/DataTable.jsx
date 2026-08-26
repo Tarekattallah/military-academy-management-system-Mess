@@ -95,7 +95,7 @@ export function DataTable({
         <div className="rounded-md border border-border">
           <div className="overflow-x-auto -mx-3 sm:mx-0">
             <div className="inline-block min-w-full align-middle">
-              <table className="w-full min-w-max text-sm">
+              <table className="w-full min-w-max landscape:min-w-full sm:min-w-full text-sm">
                 <thead className="bg-secondary text-muted-foreground">
                   {table.getHeaderGroups().map((headerGroup) =>
                 <tr key={headerGroup.id}>
