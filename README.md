@@ -1,111 +1,300 @@
-# Military Academy Management System (MessOps)
+# MessOps
 
-MessOps is a comprehensive, production-grade Military Mess Operations and Warehouse Management System designed to streamline inventory tracking, meal planning, and daily food distribution. By bridging the gap between back-end procurement and front-end consumption, the system provides an end-to-end operational platform for managing warehouse stocks, daily menus, meal reservations, and real-time distribution across military facilities.
+**نظام إدارة التغذية والمخازن — Military Mess Operations & Warehouse Management**
 
-## Overview
+منصة لإدارة دورة العمل من طلب الشراء واستلام الأصناف إلى تخطيط الوجبات وحجز مكوناتها وصرفها، مع متابعة المخزون والتكلفة والهالك والإقفال اليومي. تضم واجهة عربية، وصلاحيات حسب الدور، ومسارات للموافقات، وسجلًا لمراجعة العمليات.
 
-The platform is designed to govern two main operational domains securely and efficiently:
-1. **Warehouse & Inventory**: Overseeing the complete lifecycle of goods, from initial supplier receiving to batch-level tracking, inter-warehouse transfers, stock counts, and waste management.
-2. **Mess & Meal Management**: Facilitating the planning of menus, ingredient-based recipes, user meal reservations, and the final tracking of meal distribution and actual consumption.
+> **حالة التوثيق:** أقسام العرض المحلي ومساعد العمليات وتخصيص الهوية توثق إضافات موجودة في نسخة العمل المحلية ولم تُضمّن في رفع التوثيق هذا. أوامر `demo:local` و`seed:presentation` وملفات هذه الإضافات لا تتوفر بمجرد تنزيل النسخة الحالية من GitHub؛ بقية خطوات التثبيت والتشغيل تخص المشروع الموجود في المستودع.
 
-## Key Features
+## المحتويات
 
-### Authentication & Security
-- **Authentication**: Secure login utilizing JSON Web Tokens (JWT) stored in HTTP-only cookies.
-- **RBAC (Role-Based Access Control)**: Granular role and permission management system dictating access levels across all modules.
-- **Protected Routes**: Enforced security on both Express API endpoints and React frontend routes.
-- **Audit Logging**: Comprehensive, automatic tracking of critical system actions and data mutations.
+- [الوظائف الرئيسية](#الوظائف-الرئيسية)
+- [التقنيات وبنية المشروع](#التقنيات-وبنية-المشروع)
+- [التثبيت والتشغيل المحلي](#التثبيت-والتشغيل-المحلي)
+- [إعدادات البيئة](#إعدادات-البيئة)
+- [العرض التجريبي المحلي](#العرض-التجريبي-المحلي)
+- [مساعد العمليات](#مساعد-العمليات)
+- [تخصيص هوية النظام](#تخصيص-هوية-النظام)
+- [الأوامر والتحقق](#الأوامر-والتحقق)
+- [البناء والنشر](#البناء-والنشر)
+- [حل المشكلات الشائعة](#حل-المشكلات-الشائعة)
 
-### Warehouse & Inventory
-- **Multi-Warehouse Management**: Distinct tracking of current stock across multiple storage facilities.
-- **Catalog Management**: Structured management of Categories, Products, and measurement Units.
-- **Supplier Management**: Registry of approved suppliers for procurement.
-- **Batch Tracking**: Granular inventory control using batches, ensuring accurate expiration date and cost tracking.
-- **Goods Receiving**: Workflows for intaking new stock from suppliers into specific batches.
-- **Transfers & Returns**: Facilitating stock movement between warehouses and processing returns.
-- **Stock Counts & Waste**: Modules for conducting physical inventory checks, reconciliations, and logging spoiled or damaged goods.
-- **Inventory Transactions**: Immutable ledger of all movements affecting stock levels.
+## الوظائف الرئيسية
 
-### Mess & Meal Management
-- **Menus**: Planning daily meal offerings across varying meal times (breakfast, lunch, dinner).
-- **Recipes**: Detailed formulation of meals, tying specific menu items to the exact inventory products (ingredients) required for preparation.
+| المجال | الوظائف |
+| --- | --- |
+| المخازن | تعدد المخازن، الأصناف والتصنيفات والوحدات، الدفعات وتواريخ الصلاحية، والأرصدة وحركات المخزون |
+| المشتريات | الموردون، طلبات وأوامر الشراء، والاستلام المرتبط بأوامر الشراء |
+| العمليات المخزنية | التحويلات والمرتجعات، تسجيل الهالك، الجرد وتسوية الفروق |
+| التغذية | الوصفات ومكوناتها وتكلفتها، قوائم الوجبات، طلبات الوجبات والحجوزات، والحضور والصرف الفعلي |
+| الرقابة | الإقفال اليومي، مراجعة الفروق، طلبات الموافقة، وسجل التدقيق |
+| المتابعة | لوحة مؤشرات، تقارير المخزون والاستهلاك والهالك والتوزيع، وإشعارات مع دعم WebSocket |
+| الإدارة | المستخدمون والأدوار والصلاحيات وإعدادات النظام؛ تخصيص الهوية البصرية ضمن الإضافات المحلية |
+| مساعد العمليات — إضافة محلية | مراجعة الإقفال، الأسئلة العربية عن التقارير، محاكاة خطة الوجبات، استيراد مستندات الاستلام، ومتابعة هالك المطبخ |
 
-### Reservations & Distribution
-- **Meal Requests & Reservations**: Systems for individuals or units to book attendance for upcoming meals.
-- **Meal Distribution**: Real-time tracking interface to log actual attendance and food distribution during serving periods.
+تستخدم المصادقة JWT داخل ملفات تعريف ارتباط `HttpOnly`، وتتحقق الواجهة والـ API من الصلاحيات. تمر العمليات الخاضعة للموافقة بمسار الاعتماد الخاص بها قبل تنفيذ أثرها.
 
-### Reporting & Dashboard
-- **Interactive Dashboard**: A centralized, real-time overview displaying KPIs such as current inventory value, today's meal metrics, recent waste alerts, and distribution statistics.
-- **Comprehensive Reports**: Dedicated analytics for:
-  - Inventory and Batch status
-  - Receiving and Transfers history
-  - Waste tracking
-  - Reservations vs. actual Meal Distributions
-  - Overall stock Consumption
+## التقنيات وبنية المشروع
 
-### Notifications
-- **Real-Time Alerts**: Integrated WebSocket architecture providing instant notifications directly to the frontend client (via an interactive Notification Bell).
+| الجزء | التقنيات |
+| --- | --- |
+| الواجهة | React 19، Vite 8، React Router 7، Tailwind CSS 4، Radix UI، Lucide |
+| البيانات والنماذج | TanStack Query، TanStack Table، Zustand، React Hook Form، Zod، Axios، i18next |
+| الخادم | Node.js، Express 4، MongoDB، Mongoose 8، Joi |
+| المصادقة والاتصال | JWT، bcrypt، Helmet، CORS، WebSocket عبر `ws` |
+| التحقق | Jest وSupertest للخادم، ESLint للخادم، Oxlint للواجهة |
 
-### Audit & Settings
-- **Audit Logs**: Queryable interfaces to review the history of user actions and system changes.
-- **System Settings**: Global configuration parameters adjustable by administrators.
-
-## System Architecture
-
-The application is built using a modern decoupled architecture, featuring a React/Vite frontend and a Node.js/Express backend communicating via RESTful APIs and WebSockets, backed by a MongoDB database.
-
-```mermaid
-flowchart TD
-    subgraph Client [React Frontend]
-        UI[React Components]
-        State[State Management]
-        UI <--> State
-    end
-
-    subgraph API [Express Backend]
-        Router[Express Router]
-        Auth[Auth Middleware]
-        Controllers[Controllers]
-        Services[Business Logic]
-        Repositories[Repositories]
-        WS[WebSocket Server]
-        
-        Router --> Auth
-        Auth --> Controllers
-        Controllers --> Services
-        Services --> Repositories
-    end
-    
-    subgraph DB [Database]
-        MongoDB[(MongoDB)]
-    end
-
-    State -- REST API --> Router
-    State -- WebSockets <--> WS
-    Repositories --> MongoDB
+```text
+MessOps/
+├── client/
+│   ├── public/                 # الأصول العامة
+│   ├── src/
+│   │   ├── components/         # عناصر الواجهة والتخطيط
+│   │   ├── contexts/           # المصادقة وهوية النظام
+│   │   ├── lib/                # عميل API وأدوات الواجهة والمساعد
+│   │   ├── pages/              # صفحات وحدات النظام
+│   │   └── routes/             # المسارات وحمايتها
+│   ├── .env.example
+│   └── vite.config.js
+├── server/
+│   ├── scripts/                # إضافة محلية: تشغيل العرض
+│   ├── src/
+│   │   ├── config/             # البيئة واتصال قاعدة البيانات
+│   │   ├── controllers/        # معالجة طلبات HTTP
+│   │   ├── services/           # منطق العمل
+│   │   ├── repositories/       # الوصول إلى البيانات
+│   │   ├── models/             # نماذج Mongoose
+│   │   ├── middlewares/        # المصادقة والصلاحيات والتدقيق
+│   │   ├── routes/             # مسارات API
+│   │   ├── validations/        # التحقق من المدخلات
+│   │   ├── __tests__/          # اختبارات الخادم
+│   │   ├── seed.js             # الصلاحيات والأدوار والحسابات الأساسية
+│   │   └── seedPresentation.js # إضافة محلية: بيانات العرض
+│   └── .env.example
+└── package.json                # أوامر تشغيل المشروع من الجذر
 ```
 
-## Technology Stack
+المسار المعتاد لطلب البيانات: `React → /api/v1 → Middleware → Controller → Service → Repository → MongoDB`.
 
-### Frontend
-- **Framework**: React 19 (via Vite)
-- **Styling**: Tailwind CSS v4, Radix UI primitives, Lucide React
-- **State Management**: Zustand, React Query (@tanstack/react-query)
-- **Forms & Validation**: React Hook Form, Zod
-- **Routing**: React Router DOM v7
-- **Internationalization**: i18next
+## التثبيت والتشغيل المحلي
 
-### Backend
-- **Environment**: Node.js
-- **Framework**: Express.js
-- **Database**: MongoDB (via Mongoose)
-- **Validation**: Joi
-- **Security**: Helmet, bcrypt, JSON Web Tokens (JWT)
-- **Real-time**: WebSockets (`ws`)
+### المتطلبات
 
-### Backend Architecture Pattern
-The backend enforces a strict layered architecture to ensure separation of concerns:
-`Controller → Service → Repository → Model`
-- **Controllers**: Handle HTTP requests, responses, and routing.
-- **Services**: Contain all core business logic and cross-domain operations.
-- **Repositories**: The exclusive layer permitted to interact directly with Mongoose models.
+- Node.js **22.12.0 أو أحدث** مع npm، بما يتوافق مع متطلبات حزم الواجهة المثبتة في ملف القفل.
+- MongoDB يعمل محليًا، أو اتصال MongoDB مخصص للتطوير.
+- لتنفيذ العرض التلقائي على Windows: تثبيت MongoDB Server وتوفر ملف `mongod.exe`.
+
+### 1. تثبيت الحزم
+
+من جذر المستودع:
+
+```sh
+npm install
+npm run install:all
+```
+
+الأمر الأول يثبت أدوات الجذر، والثاني يثبت حزم `server` و`client`.
+
+### 2. تجهيز البيئة
+
+انسخ ملفات الأمثلة مرة واحدة. الأوامر التالية لـ PowerShell؛ لا تنفذ النسخ فوق ملفات إعدادات سبق تخصيصها.
+
+```powershell
+Copy-Item server/.env.example server/.env
+Copy-Item client/.env.example client/.env
+```
+
+عدّل `server/.env` واضبط `MONGO_URI` لقاعدة التطوير، واستبدل `JWT_SECRET` بقيمة عشوائية خاصة بالبيئة. اترك `VITE_API_URL` فارغًا في `client/.env` لاستخدام وسيط Vite المحلي.
+
+### 3. إنشاء الصلاحيات والحسابات الأساسية
+
+بعد تشغيل MongoDB، نفذ من جذر المشروع:
+
+```sh
+cd server
+node src/seed.js
+cd ..
+```
+
+التنفيذ من `server` يضمن قراءة `server/.env`. يضيف السكربت الصلاحيات الناقصة، ويحدّث تعريفات الأدوار الأساسية، وينشئ الحسابات الناقصة، ويتجاوز الحسابات الموجودة دون تغيير كلمات مرورها. لا يضيف بيانات العمليات التجريبية.
+
+حسابات التهيئة المحلية:
+
+| الدور | اسم المستخدم | كلمة المرور الأولية |
+| --- | --- | --- |
+| مدير النظام | `admin` | `Admin@12345` |
+| مدير المخزن | `warehouse.mgr` | `Warehouse@12345` |
+| أمين المخزن | `store.keeper` | `Store@12345` |
+| مسؤول التغذية | `mess.officer` | `Mess@12345` |
+
+هذه بيانات الدخول الأولية التي ينشئها السكربت؛ غيّر كلمات مرور الحسابات قبل استخدام النظام خارج بيئة التطوير أو العرض.
+
+### 4. تشغيل الواجهة والخادم
+
+```sh
+npm run dev
+```
+
+| الخدمة | العنوان الافتراضي |
+| --- | --- |
+| الواجهة | [http://localhost:5173](http://localhost:5173) |
+| API | [http://localhost:5000/api/v1](http://localhost:5000/api/v1) |
+| فحص استجابة API | [http://localhost:5000/api/v1/health](http://localhost:5000/api/v1/health) |
+
+يمرر Vite طلبات `/api` إلى `http://127.0.0.1:5000`. يتصل الخادم بـ MongoDB قبل بدء الاستماع. يعيد مسار الفحص `{ "success": true, "message": "API is running" }`.
+
+## إعدادات البيئة
+
+ملفا الأمثلة: [`server/.env.example`](server/.env.example) و[`client/.env.example`](client/.env.example).
+
+### الخادم — `server/.env`
+
+| المتغير | القيمة الافتراضية / الاستخدام |
+| --- | --- |
+| `NODE_ENV` | `development`؛ استخدم `production` عند النشر |
+| `PORT` | `5000` |
+| `MONGO_URI` | `mongodb://127.0.0.1:27017/mmwms` |
+| `JWT_SECRET` | مفتاح توقيع JWT؛ استبدل القيمة النموذجية بمفتاح عشوائي قوي |
+| `JWT_EXPIRES_IN` | `1d` |
+| `COOKIE_NAME` | `mmwms_token` |
+| `COOKIE_MAX_AGE_MS` | `86400000`، أي يوم واحد |
+| `CLIENT_URL` | `http://localhost:5173`؛ أصل الواجهة المسموح به في CORS |
+| `MESSOPS_AI_URL` | للإضافة المحلية: عنوان خادم Ollama الخاص، مثل `http://127.0.0.1:11434` |
+| `MESSOPS_TEXT_MODEL` | للإضافة المحلية: اسم نموذج النص المثبت على خادم Ollama |
+| `MESSOPS_VISION_MODEL` | للإضافة المحلية: اسم نموذج الرؤية المثبت على خادم Ollama |
+| `MESSOPS_PDFTOPPM` | للإضافة المحلية: مسار ملف `pdftoppm` من Poppler لمعالجة فواتير PDF |
+
+### الواجهة — `client/.env`
+
+| المتغير | الاستخدام |
+| --- | --- |
+| `VITE_API_URL` | فارغ محليًا؛ عند الاتصال المباشر بخادم منشور استخدم العنوان الكامل شاملًا `/api/v1`، مثل `https://api.example.com/api/v1` |
+| `VITE_ASSISTANT_MODE` | للإضافة المحلية: `demo` افتراضيًا؛ `live` لاستخدام واجهات مساعد العمليات الفعلية |
+
+تدخل قيم `VITE_*` في حزمة الواجهة عند البناء؛ لا تضع أسرارًا فيها، وأعد البناء بعد تعديلها للنشر. يمكن لملف `client/.env.production` تخصيص قيم بناء الإنتاج إن وُجد.
+
+تدعم نسخة العمل المحلية تخصيص وجهة وسيط Vite عبر `MESSOPS_DEV_API_URL`؛ نسخة GitHub الحالية تستخدم الوجهة الثابتة `http://localhost:5000`. عند توفر تعديل الوسيط المحلي، يمكن ضبطه من الجذر في PowerShell:
+
+```powershell
+$env:MESSOPS_DEV_API_URL = 'http://127.0.0.1:5001'
+npm run dev:client
+```
+
+## العرض التجريبي المحلي
+
+> إضافة في نسخة العمل المحلية؛ لم تُرفع ملفاتها وأوامرها ضمن تحديث التوثيق هذا.
+
+بعد تثبيت الحزم وMongoDB Server على Windows:
+
+```sh
+npm run demo:local
+```
+
+يشغّل الأمر قاعدة MongoDB منفصلة على `127.0.0.1:27018` باسم `messops_presentation`، والخادم على `5001`، والواجهة على [http://localhost:5174](http://localhost:5174)، ويجهز الحسابات وبيانات العرض. يمكنك الدخول باستخدام `admin` / `Admin@12345` إذا لم تكن كلمة مروره قد تغيرت.
+
+- يحفظ بيانات القاعدة والسجلات ومعرّفات العمليات في `.local-demo/` المتجاهل في Git، ويشغّل الخدمات في الخلفية.
+- لا يغيّر `server/.env`، ويُبقي المساعد في وضع `demo`.
+- إذا كان منفذ مطلوب مستخدمًا من خدمة أخرى، يتوقف المشغّل دون إنهاء تلك الخدمة.
+- إذا لم يجد MongoDB في مسار التثبيت المعتاد، اضبط `MESSOPS_MONGOD_PATH` على مسار `mongod.exe`.
+- إعادة الأمر تستكمل السجلات الناقصة وتحافظ على السجلات الموجودة وتعديلات العرض. يبقى تاريخ أول تهيئة ثابتًا، ولا تتحرك المواعيد تلقائيًا مع كل تشغيل.
+
+تتضمن البيانات مخازن ودفعات وتنبيهات صلاحية، وموردين ووصفات وقوائم وجبات قادمة منشورة، وطلبات وأوامر شراء، واستلامًا وتحويلات ومرتجعات وهالكًا وجردًا وموافقات، وسجل توزيع وجبات لمدة 29 يومًا. تحمل السجلات علامة «ديمو» وأرقامًا تبدأ بـ `DEMO-`. لتجربة سيناريو 450 وجبة وتأخر التوريد يومين، اختر قائمة غداء الغد ومخزن المطبخ الرئيسي الخاصين بالديمو، نسبةً إلى تاريخ تهيئة العرض.
+
+لمعاينة ملخص بيانات العرض دون إدراجها، بعد تجهيز قاعدة العرض وحساباتها، نفذ في جلسة PowerShell مخصصة من الجذر:
+
+```powershell
+$env:MONGO_URI = 'mongodb://127.0.0.1:27018/messops_presentation'
+npm run seed:presentation
+```
+
+أضف `-- --write` لإدراج السجلات الناقصة. يرفض سكربت العرض المضيفين غير المحليين وأسماء قواعد البيانات الأخرى.
+
+> **تنبيه لبيانات التجربة القديمة:** الأمر `npm run seed:mock` يحذف بيانات تشغيلية وبيانات أصناف ومخازن موجودة في قاعدة الاتصال المستهدفة قبل إنشاء عينات جديدة. استخدمه فقط على قاعدة مخصصة يمكن الاستغناء عن بياناتها؛ مسار `demo:local` يستخدم سكربت العرض الإضافي بدلًا منه.
+
+## مساعد العمليات
+
+> إضافة في نسخة العمل المحلية؛ لا تتوفر شاشاتها ومسارات API الخاصة بها في النسخة الحالية من GitHub.
+
+افتح **لوحة التحكم ← تجارب MessOps** لتجربة 11 ميزة ببيانات محلية، أو **خطة بكرة** لسيناريو تخطيط الوجبات. تظل المسودات والقياسات في المعاينة عند استخدام وضع `demo`.
+
+| الموضع | الاستخدام |
+| --- | --- |
+| الإقفال اليومي — «راجع قبل القفل» | عرض الاستثناءات المحسوبة والسجلات المرتبطة بها، مع ملخص مولّد عند تفعيل نموذج النص |
+| التقارير | أسئلة عربية عن المخزون والصلاحية والاستهلاك والهالك، وفق صلاحيات التقارير للمستخدم |
+| خطة بكرة | مقارنة خيارات وجبة منشورة واحدة داخل نافذة تخطيط لثلاثة أيام، مع تقدير العجز والتكلفة ومخاطر الصلاحية |
+| الأصناف | اقتراح الأصناف المحتمل تكرارها |
+| الجرد | إدخال الكمية بالصوت العربي مع التأكيد قبل اعتمادها |
+| الاستلام | استيراد فاتورة إلكترونية JSON بها `invoiceLines` ووحدات مطابقة، أو صورة PNG/JPEG أو PDF عند إعداد الرؤية |
+| تفاصيل أمر الشراء | مراجعة تاريخ تسليم المورد |
+| الهالك — «قياس هالك المطبخ» | تسجيل الوزن بالكيلوجرام حسب المرحلة، يدويًا أو باستخدام ميزان متوافق |
+
+تعتمد توقعات التخطيط على توزيعات مكتملة لأيام أسبوع مماثلة عند توفرها، وإلا تعرض الخطة المنشورة كمرجع. راجع أزمنة التوريد وتكاليف التحويل وتقديرات الأسعار ومخاطر الصلاحية قبل اتخاذ القرار. يمكن لخيار الشراء العاجل إنشاء مسودة طلب شراء، بينما يفتح خيار التحويل النموذج المعتاد للمراجعة والإرسال عبر قواعد الموافقات.
+
+لتفعيل الاتصال الفعلي، اضبط `VITE_ASSISTANT_MODE=live`، وأعد تشغيل Vite في التطوير أو أعد بناء الواجهة للنشر، مع توفر API المساعد. إعداد Ollama اختياري للوظائف التي تولّد نصًا أو تحلل صورًا:
+
+- `MESSOPS_AI_URL` و`MESSOPS_TEXT_MODEL` لتوليد ملخصات الإقفال وتفسير السيناريوهات.
+- `MESSOPS_AI_URL` و`MESSOPS_VISION_MODEL` لاستخراج المستندات واقتراح نوع الطعام من الصور.
+- `MESSOPS_PDFTOPPM` لتحويل PDF إلى صور؛ الصور المباشرة لا تحتاج Poppler.
+- الإدخال الصوتي يحتاج متصفحًا يدعم التعرف على `ar-EG` وإذن الميكروفون.
+- قراءة الميزان تحتاج متصفحًا يدعم Web Serial وسياقًا آمنًا، وميزانًا يرسل قيم `g` أو `kg` مفصولة بأسطر بسرعة `9600 baud`. الإدخال اليدوي متاح مستقلًا عن الميزان.
+
+تحقق من دقة الصوت والرؤية والميزان في موقع التجربة قبل استخدام اقتراحاتها في التشغيل الفعلي.
+
+## تخصيص هوية النظام
+
+> إضافة في نسخة العمل المحلية؛ لم تُرفع ملفاتها ضمن تحديث التوثيق هذا.
+
+من **الإعدادات ← هوية النظام**، يستطيع المستخدم ذو صلاحية `settings:update` تعديل أسماء الجهة والنظام، والشعار، وخلفيات الدخول والتطبيق، وتسميات الأقسام والصفحات، ومعاينة التغييرات واستعادة القيم الافتراضية.
+
+الهوية مشتركة بين مستخدمي النسخة المنشورة، ويخزن API ملف الهوية وصوره في MongoDB دون الحاجة إلى متغيرات بيئة إضافية أو تخزين ملفات على الخادم. عند تحديث نسخة قائمة، انشر API قبل الواجهة؛ تعود الواجهة إلى الهوية المدمجة إذا تعذر الوصول لمسار الهوية. يبقى اسم التطبيق المخصص سابقًا مستخدمًا حتى تغييره أو استعادته من شاشة الهوية. استخدم نشرًا وقاعدة بيانات منفصلين لكل جهة مستقلة.
+
+## الأوامر والتحقق
+
+تُنفذ الأوامر التالية من جذر المستودع:
+
+| الأمر | الوظيفة |
+| --- | --- |
+| `npm run install:all` | تثبيت حزم الخادم والواجهة بعد تثبيت حزم الجذر |
+| `npm run dev` | تشغيل الخادم والواجهة معًا |
+| `npm run dev:server` | تشغيل الخادم عبر nodemon |
+| `npm run dev:client` | تشغيل Vite |
+| `npm run build:client` | بناء الواجهة إلى `client/dist/` |
+| `npm run lint:server` | فحص كود الخادم عبر ESLint |
+| `npm run lint --prefix client` | فحص كود الواجهة عبر Oxlint |
+| `npm test --prefix server` | تشغيل اختبارات Jest وSupertest |
+| `npm run demo:local` | إضافة محلية لم تُرفع: تشغيل العرض المحلي المعزول |
+| `npm run seed:presentation` | إضافة محلية لم تُرفع: معاينة بيانات العرض؛ `-- --write` لإدراج الناقص |
+
+الأمر `npm run seed` متاح من الجذر، لكنه يقرأ `.env` من مجلد التنفيذ. استخدم خطوات التهيئة داخل `server` الموضحة أعلاه لقراءة `server/.env`، أو مرر `MONGO_URI` وبقية الإعدادات كمتغيرات للعملية صراحةً.
+
+تحتاج اختبارات التكامل إلى MongoDB. تستخدم افتراضيًا `mmwms_test`، وبعضها يحذف قاعدة الاختبار أو محتوياتها. لتشغيل المجموعة على قاعدة اختبار مخصصة، استخدم جلسة PowerShell مستقلة:
+
+```powershell
+$env:NODE_ENV = 'test'
+$env:TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/mmwms_test'
+npm test --prefix server
+```
+
+لا توجه `TEST_MONGO_URI` إلى قاعدة تشغيل أو عرض تحتوي بيانات مطلوبة.
+
+## البناء والنشر
+
+1. جهّز MongoDB ومتغيرات الخادم، خصوصًا `MONGO_URI` و`JWT_SECRET` و`CLIENT_URL`، واضبط `NODE_ENV=production`.
+2. شغّل API من مجلد `server` باستخدام `npm start`، أو من الجذر باستخدام `npm start --prefix server`. يجب أن تدعم الاستضافة اتصالات WebSocket.
+3. اضبط متغيرات بناء الواجهة، ومنها `VITE_API_URL=https://api.example.com/api/v1` عند نشر API على عنوان مستقل، ثم نفذ `npm run build:client`.
+4. انشر محتويات `client/dist/` على استضافة ملفات ثابتة، ووجّه مسارات الواجهة إلى `index.html`. يتضمن `client/vercel.json` إعداد إعادة الكتابة لـ Vercel.
+
+إذا تركت `VITE_API_URL` فارغًا في النشر، يجب أن تمرر الاستضافة `/api` إلى الخادم؛ وسيط Vite يعمل أثناء التطوير فقط. استخدم HTTPS لأن ملفات تعريف ارتباط المصادقة في وضع الإنتاج تستخدم `Secure` و`SameSite=None`، واضبط `CLIENT_URL` على أصل الواجهة الفعلي.
+
+## حل المشكلات الشائعة
+
+| المشكلة | ما يجب مراجعته |
+| --- | --- |
+| الخادم لا يبدأ أو يفشل اتصال القاعدة | تشغيل MongoDB، وصحة `MONGO_URI`، وقراءة الإعدادات من `server/.env` |
+| فشل تسجيل الدخول في تثبيت جديد | تنفيذ التهيئة على نفس قاعدة الخادم، واستخدام اسم المستخدم بدل البريد الإلكتروني |
+| طلبات API تعيد 404 بعد النشر | احتواء `VITE_API_URL` على `/api/v1`، أو وجود تمرير `/api` عند استخدام نفس الأصل |
+| الجلسة لا تستمر | تطابق `CLIENT_URL` مع أصل الواجهة، واستخدام HTTPS في الإنتاج، وسياسة المتصفح لملفات الارتباط بين المواقع |
+| تغيير إعداد الواجهة لا يظهر | إعادة تشغيل Vite محليًا أو إعادة البناء للنشر، ومراجعة `client/.env.production` إن وُجد |
+| المساعد يعرض بيانات تجريبية | قيمة `VITE_ASSISTANT_MODE` وقت التشغيل أو البناء، وتوفر مسارات API للمساعد |
+| فشل تحليل صورة أو PDF | إعداد عنوان Ollama ونموذج الرؤية، ومسار `MESSOPS_PDFTOPPM` لملفات PDF |
+| العرض المحلي يتوقف | توفر `mongod.exe`، وعدم تعارض المنافذ `27018` و`5001` و`5174`، وسجلات `.local-demo/` |

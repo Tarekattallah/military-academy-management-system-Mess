@@ -1,32 +1,48 @@
-# React + TypeScript + Vite
+# واجهة MessOps
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+واجهة نظام إدارة التغذية والمخازن، مبنية باستخدام React 19 وVite 8، مع Tailwind CSS 4 وReact Router 7 وTanStack Query وZustand.
 
-Currently, two official plugins are available:
+راجع [دليل المشروع الرئيسي](../README.md) للتثبيت الكامل، وتهيئة قاعدة البيانات والحسابات، وتشغيل العرض المحلي، وإعداد مساعد العمليات والنشر.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> مساعد العمليات وتخصيص الهوية والعرض المحلي إضافات في نسخة العمل المحلية؛ لم تُرفع ملفاتها ضمن تحديث التوثيق هذا.
 
-## React Compiler
+## التشغيل
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+تحتاج Node.js 22.12.0 أو أحدث. بعد تثبيت حزم المشروع وتجهيز `client/.env` وفق الدليل الرئيسي، نفذ من مجلد `client`:
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+تفتح الواجهة افتراضيًا على [http://localhost:5173](http://localhost:5173). شغّل API أيضًا؛ يمرر Vite طلبات `/api` إلى الخادم المحلي على المنفذ `5000`. تدعم نسخة العمل المحلية تخصيص الوجهة عبر متغير العملية `MESSOPS_DEV_API_URL`؛ هذا التعديل لم يُرفع ضمن تحديث التوثيق.
+
+## إعدادات الواجهة
+
+راجع [ملف البيئة النموذجي](.env.example):
+
+- `VITE_API_URL`: اتركه فارغًا محليًا لاستخدام `/api/v1` عبر وسيط Vite. عند الاتصال المباشر بخادم منشور، استخدم العنوان الكامل شاملًا `/api/v1`.
+- `VITE_ASSISTANT_MODE`: يخص إضافة المساعد المحلية التي لم تُرفع؛ القيمة الافتراضية `demo`، و`live` لتوصيل ميزات المساعد بالـ API الفعلي.
+
+تُضمّن قيم `VITE_*` في الحزمة عند البناء. أعد تشغيل Vite بعد تعديل ملفات البيئة محليًا، وأعد البناء عند تعديلها للنشر. لا تضع أسرارًا في متغيرات الواجهة، وراجع قيم `client/.env.production` عند بناء الإنتاج إن وُجد.
+
+## الأوامر
+
+تُنفذ من مجلد `client`:
+
+| الأمر | الوظيفة |
+| --- | --- |
+| `npm run dev` | تشغيل خادم التطوير |
+| `npm run build` | بناء الواجهة إلى `dist/` |
+| `npm run lint` | فحص الكود عبر Oxlint |
+| `npm run preview` | معاينة ناتج البناء محليًا |
+
+عند النشر، يجب توفير عنوان API عبر `VITE_API_URL` أثناء البناء، أو إعداد تمرير `/api` في الاستضافة. اضبط `CLIENT_URL` في الخادم على أصل الواجهة المستخدم. أمر `preview` لمعاينة البناء محليًا.
+
+## تنظيم الكود
+
+- `src/components/`: عناصر الواجهة المشتركة والتخطيط.
+- `src/contexts/`: المصادقة وهوية النظام.
+- `src/lib/`: عميل API والأدوات المشتركة والمساعد.
+- `src/pages/`: شاشات الوحدات التشغيلية والإدارية.
+- `src/routes/`: مسارات التطبيق والتحقق من صلاحيات الوصول.
+- `public/`: الأصول العامة.
